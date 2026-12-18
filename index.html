@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>REALTEK & UC Mobile Tracker</title>
+<style>
+  :root {
+    --navy: #1f4e78;
+    --navy-dark: #163a5a;
+    --slate: #2f5597;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1a202c;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green-bg: #e6f4ea;
+    --green-txt: #1e6f3d;
+    --amber-bg: #fef7e0;
+    --amber-txt: #8a5a00;
+    --red-bg: #fce8e6;
+    --red-txt: #9b1c1c;
+    --blue-bg: #e8f1f8;
+    --blue-txt: #1f4e78;
+    --wa: #25D366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 76px; }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--slate));
+    color: #fff;
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 { font-size: 16px; font-weight: 700; }
+  header .sub { font-size: 11px; opacity: 0.85; }
+  .header-actions { display: flex; gap: 8px; }
+  .btn-sm {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-sm.primary { background: #fff; color: var(--navy); border: none; }
+  .container { max-width: 960px; margin: 0 auto; padding: 12px; }
+  .alert-banner {
+    background: var(--amber-bg);
+    border: 1px solid #f5d061;
+    color: var(--amber-txt);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .alert-banner strong { display: block; font-size: 13px; margin-bottom: 2px; }
+  .alert-banner span { font-size: 12px; }
+  .btn-amber {
+    background: #d97706;
+    color: #fff;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .daily-box {
+    background: var(--card);
+    border: 2px solid var(--navy);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .daily-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .daily-head h2 { font-size: 15px; color: var(--navy); font-weight: 700; }
+  .date-picker {
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--navy-dark);
+    background: #f8fafc;
+  }
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (min-width: 640px) { .mini-grid { grid-template-columns: repeat(4, 1fr); } }
+  .mini-kpi {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .mini-kpi .lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .mini-kpi .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .pay-list { border-top: 1px solid var(--border); padding-top: 8px; }
+  .pay-list-title { font-size: 12px; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
+  .pay-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .pay-row:last-child { border-bottom: none; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 640px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .kpi.dark { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .kpi .label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+  .kpi.dark .label { color: rgba(255,255,255,0.8); }
+  .kpi .val { font-size: 20px; font-weight: 700; }
+  .kpi .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .kpi.dark .meta { color: rgba(255,255,255,0.75); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .card-title { font-size: 14px; font-weight: 700; color: var(--navy-dark); }
+  .card-sub { font-size: 12px; color: var(--muted); }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .b-green { background: var(--green-bg); color: var(--green-txt); }
+  .b-amber { background: var(--amber-bg); color: var(--amber-txt); }
+  .b-red { background: var(--red-bg); color: var(--red-txt); }
+  .b-blue { background: var(--blue-bg); color: var(--blue-txt); }
+  .row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    margin-top: 6px;
+    color: var(--text);
+  }
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .btn-wa {
+    background: var(--wa);
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-outline {
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .btn-danger {
+    background: var(--red-bg);
+    border: 1px solid #f5c2c0;
+    color: var(--red-txt);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .section-bar h2 { font-size: 15px; font-weight: 700; color: var(--navy-dark); }
+  .btn-add {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 0 8px;
+    z-index: 60;
+  }
+  nav.bottom-nav button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+  nav.bottom-nav button.active { color: var(--navy); }
+  nav.bottom-nav .ico { font-size: 16px; }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+  }
+  @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 14px 14px 0 0;
+    padding: 16px;
+  }
+  @media (min-width: 640px) { .modal { border-radius: 14px; } }
+  .modal h3 { font-size: 16px; margin-bottom: 12px; color: var(--navy-dark); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+  .form-group.full { grid-column: span 2; }
+  .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    width: 100%;
+  }
+  .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a202c;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    display: none;
+    z-index: 200;
+  }
+  .toast.show { display: block; }
+  .bar-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 4px; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .empty { text-align: center; padding: 16px; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>REALTEK &amp; UC Tracker</h1>
+    <div class="sub">Miyapur, Hyderabad &bull; Offline-Ready</div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-sm" onclick="requestBrowserNotifications(true)">&#128276; Alert</button>
+    <button class="btn-sm primary" onclick="openQuickAdd()">+ Add</button>
+  </div>
+</header>
+
+<div class="container" id="app"></div>
+
+<nav class="bottom-nav">
+  <button data-tab="dashboard" class="active" onclick="switchTab('dashboard')"><span class="ico">&#128202;</span>Dashboard</button>
+  <button data-tab="shop" onclick="switchTab('shop')"><span class="ico">&#128187;</span>Shop</button>
+  <button data-tab="uc" onclick="switchTab('uc')"><span class="ico">&#128295;</span>UC Jobs</button>
+  <button data-tab="expenses" onclick="switchTab('expenses')"><span class="ico">&#128176;</span>Expenses</button>
+  <button data-tab="parts" onclick="switchTab('parts')"><span class="ico">&#9881;&#65039;</span>Parts</button>
+  <button data-tab="more" onclick="switchTab('more')"><span class="ico">&#8943;</span>More</button>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'realtek_uc_tracker_v2';
+
+function todayStr() {
+  return new Date().toISOString().split('T')[0];
+}
+function tomorrowStr() {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  return d.toISOString().split('T')[0];
+}
+const INR = (n) => '\u20B9' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+
+const DEFAULT_DATA = {
+  shop: [
+    { id: 'RC-1001', date: todayStr(), name: 'Ramesh Rao', phone: '9848000000', device: 'Dell Inspiron 15', service: 'OS / SSD Upgrade', tech: 'Pavan', status: 'Ready', partsCost: 2800, totalBill: 4200, amountPaid: 2000, paymentMode: 'UPI', notes: '512GB NVMe installed' },
+    { id: 'RC-1002', date: todayStr(), name: 'Sneha Reddy', phone: '9949000000', device: 'Lenovo ThinkPad', service: '\u20B9249 Doorstep Health Check', tech: 'Tech 1', status: 'Delivered', partsCost: 0, totalBill: 249, amountPaid: 249, paymentMode: 'UPI', notes: '21-point checklist shared' },
+    { id: 'RC-1003', date: todayStr(), name: 'Kiran Kumar', phone: '9000100000', device: 'HP Pavilion Gaming', service: 'Chip-Level Repair', tech: 'Pavan', status: 'Waiting for Parts', partsCost: 1500, totalBill: 3800, amountPaid: 1000, paymentMode: 'Cash', notes: 'Charging IC ordered' }
+  ],
+  uc: [
+    { id: 'UC-90412', date: todayStr(), slot: '11:30 AM', area: 'Miyapur Main Rd', service: 'Laptop Servicing / Thermal Paste', payout: 799, deduction: 150, travel: 80, parts: 120, status: 'Completed', rating: 5 },
+    { id: 'UC-90430', date: tomorrowStr(), slot: '05:30 PM', area: 'Bachupally', service: 'Keyboard / Battery Replacement', payout: 950, deduction: 180, travel: 90, parts: 0, status: 'Scheduled', rating: '' }
+  ],
+  expenses: [
+    { id: 'EX-1', date: todayStr(), type: 'Shop - REALTEK', category: 'Spare Parts', desc: '512GB NVMe SSD & Thermal Paste', amount: 3200, mode: 'UPI' },
+    { id: 'EX-2', date: todayStr(), type: 'Urban Company', category: 'Fuel / Travel', desc: 'Petrol for Miyapur-Kukatpally', amount: 350, mode: 'UPI' }
+  ],
+  parts: [
+    { id: 'SP-001', purchaseDate: todayStr(), dealer: 'CTC Secunderabad - Sri Sai', name: '512GB NVMe SSD', cost: 2800, channel: 'Shop - REALTEK', customerRef: 'RC-1001', installDate: todayStr(), dealerWarranty: 36, customerWarranty: 12 }
+  ],
+  activities: [
+    { id: 'AC-1', date: todayStr(), time: '06:00 AM', category: 'Gym / Fitness', task: 'Morning strength training + cardio', status: 'Completed' },
+    { id: 'AC-2', date: todayStr(), time: '09:30 AM', category: 'Shop - REALTEK', task: 'Check Wati leads & assign technicians', status: 'Completed' }
+  ],
+  backups: [
+    { id: 'BK-001', date: todayStr(), customer: 'Ramesh Rao', phone: '9848000000', jobId: 'RC-1001', device: 'Dell Inspiron 15', sizeGB: 85.5, location: 'Shop External HDD 1', status: 'Restored' }
+  ]
+};
+
+let state = {
+  tab: 'dashboard',
+  selectedDate: todayStr(),
+  data: loadData()
+};
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+function sanitizePhone(phone) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  return digits.length > 10 ? digits.slice(-10) : digits;
+}
+function buildWhatsAppUrl(r) {
+  const clean = sanitizePhone(r.phone);
+  const total = Number(r.totalBill) || 0;
+  const paid = Number(r.amountPaid) || 0;
+  const pending = Math.max(0, total - paid);
+  const msg = `Hello ${r.name}, your ${r.device} (Job ID: ${r.id}) serviced at REALTEK COMPUTERS, Miyapur is ready for pickup! Total bill: \u20B9${total}, Paid: \u20B9${paid}, Pending: \u20B9${pending}. Please visit the shop to collect your device. Contact: 7997618505 | realtekcomputers.store`;
+  return `https://wa.me/91${clean}?text=${encodeURIComponent(msg)}`;
+}
+function getTomorrowUCJobs() {
+  const tmr = tomorrowStr();
+  return (state.data.uc || []).filter(j => j.date === tmr && j.status !== 'Completed' && j.status !== 'Cancelled');
+}
+function getReadyShopJobs() {
+  return (state.data.shop || []).filter(j => j.status === 'Ready');
+}
+function addMonths(dateStr, months) {
+  if (!dateStr || !months) return '';
+  const d = new Date(dateStr);
+  d.setMonth(d.getMonth() + Number(months));
+  return d.toISOString().split('T')[0];
+}
+function requestBrowserNotifications(forceTest = false) {
+  if (!('Notification' in window)) {
+    showToast('In-app alerts active (browser popups blocked here).');
+    return;
+  }
+  if (Notification.permission === 'granted') {
+    fireTomorrowUCNotification(forceTest);
+    return;
+  }
+  Notification.requestPermission().then(perm => {
+    if (perm === 'granted') {
+      showToast('Phone notifications enabled!');
+      fireTomorrowUCNotification(forceTest);
+    } else {
+      showToast('Notification permission denied.');
+    }
+  });
+}
+function fireTomorrowUCNotification(forceTest = false) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const jobs = getTomorrowUCJobs();
+  if (jobs.length === 0) {
+    if (forceTest) {
+      new Notification('REALTEK & UC Reminder', { body: 'No UC jobs scheduled for tomorrow (' + tomorrowStr() + ').' });
+      showToast('Test notification sent.');
+    }
+    return;
+  }
+  const first = jobs[0];
+  const title = jobs.length === 1 ? `UC Job Tomorrow: ${first.id}` : `${jobs.length} UC Jobs Due Tomorrow`;
+  const body = jobs.length === 1 ? `${first.area} \u2022 ${first.slot} \u2014 ${first.service}` : jobs.map(j => `${j.id}: ${j.area} (${j.slot})`).join('\n');
+  try {
+    new Notification(title, { body });
+    if (forceTest) showToast('Tomorrow alert notification sent!');
+  } catch (e) {}
+}
+
+function statusBadge(s) {
+  const map = {
+    'Delivered': 'b-green', 'Completed': 'b-green', 'Restored': 'b-green', 'Active': 'b-green',
+    'Ready': 'b-blue', 'Backed Up': 'b-blue',
+    'Scheduled': 'b-amber', 'Waiting for Parts': 'b-amber', 'In Progress': 'b-amber', 'Pending': 'b-amber',
+    'Cancelled': 'b-red', 'Expired': 'b-red'
+  };
+  return `<span class="badge ${map[s] || 'b-blue'}">${s}</span>`;
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  render();
+}
+function changeAccountDate(val) {
+  state.selectedDate = val || todayStr();
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (state.tab === 'dashboard') app.innerHTML = renderDashboard();
+  else if (state.tab === 'shop') app.innerHTML = renderShop();
+  else if (state.tab === 'uc') app.innerHTML = renderUC();
+  else if (state.tab === 'expenses') app.innerHTML = renderExpenses();
+  else if (state.tab === 'parts') app.innerHTML = renderParts();
+  else if (state.tab === 'more') app.innerHTML = renderMore();
+}
+
+function renderDashboard() {
+  const d = state.selectedDate || todayStr();
+  const isToday = d === todayStr();
+
+  // Selected day account calculations
+  const dayShop = state.data.shop.filter(r => r.date === d);
+  const dayShopPaid = dayShop.reduce((s, r) => s + (Number(r.amountPaid) || 0), 0);
+  const dayUC = state.data.uc.filter(j => j.date === d && j.status === 'Completed');
+  const dayUCNet = dayUC.reduce((s, j) => s + ((Number(j.payout) || 0) - (Number(j.deduction) || 0) - (Number(j.travel) || 0) - (Number(j.parts) || 0)), 0);
+  const dayMoneyIn = dayShopPaid + dayUCNet;
+  const dayExp = state.data.expenses.filter(e => e.date === d).reduce((s, e) => s + (Number(e.amount) || 0), 0);
+  const dayParts = state.data.parts.filter(p => p.purchaseDate === d).reduce((s, p) => s + (Number(p.cost) || 0), 0);
+  const dayProfit = dayMoneyIn - dayExp - dayParts;
+
+  // All-time totals
+  const shopBilling = state.data.shop.reduce((s, r) => s + (Number(r.totalBill) || 0), 0);
+  const shopPending = state.data.shop.reduce((s, r) => s + Math.max(0, (Number(r.totalBill) || 0) - (Number(r.amountPaid) || 0)), 0);
+  const shopProfit = state.data.shop.reduce((s, r) => s + ((Number(r.totalBill) || 0) - (Number(r.partsCost) || 0)), 0);
+  const ucNet = state.data.uc.reduce((s, j) => s + ((Number(j.payout) || 0) - (Number(j.deduction) || 0) - (Number(j.travel) || 0) - (Number(j.parts) || 0)), 0);
+  const totalExp = state.data.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+  const personalExp = state.data.expenses.filter(e => e.type === 'Personal').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+  const netProfit = shopProfit + ucNet - personalExp;
+  const partsTotal = state.data.parts.reduce((s, p) => s + (Number(p.cost) || 0), 0);
+  const backupGB = state.data.backups.reduce((s, b) => s + (Number(b.sizeGB) || 0), 0);
+  const readyJobs = getReadyShopJobs();
+  const tmrJobs = getTomorrowUCJobs();
+  const maxVal = Math.max(shopBilling + ucNet, totalExp, 1);
+
+  let html = '';
+  if (tmrJobs.length > 0) {
+    html += `<div class="alert-banner">
+      <div><strong>&#9200; ${tmrJobs.length} UC Job${tmrJobs.length > 1 ? 's' : ''} Due Tomorrow (${tomorrowStr()})</strong>
+      <span>${tmrJobs.map(j => `${j.id} \u2022 ${j.area} (${j.slot})`).join(' | ')}</span></div>
+      <button class="btn-amber" onclick="requestBrowserNotifications(true)">Enable / Test Alert</button>
+    </div>`;
+  }
+
+  // TODAY'S ACCOUNT BOX
+  html += `<div class="daily-box">
+    <div class="daily-head">
+      <h2>&#128179; ${isToday ? "Today's Account" : "Account for " + d}</h2>
+      <input type="date" class="date-picker" value="${d}" onchange="changeAccountDate(this.value)" />
+    </div>
+    <div class="mini-grid">
+      <div class="mini-kpi"><div class="lbl">Money In</div><div class="v" style="color:var(--green-txt)">${INR(dayMoneyIn)}</div></div>
+      <div class="mini-kpi"><div class="lbl">Expenses</div><div class="v" style="color:var(--red-txt)">${INR(dayExp)}</div></div>
+      <div class="mini-kpi"><div class="lbl">Spare Parts</div><div class="v" style="color:var(--amber-txt)">${INR(dayParts)}</div></div>
+      <div class="mini-kpi"><div class="lbl">Net Profit</div><div class="v" style="color:${dayProfit >= 0 ? 'var(--navy)' : 'var(--red-txt)'}">${INR(dayProfit)}</div></div>
+    </div>
+    <div class="pay-list">
+      <div class="pay-list-title">Who Paid You (${d})</div>`;
+
+  if (dayShop.length === 0 && dayUC.length === 0) {
+    html += `<div class="empty">No payments recorded on ${d}.</div>`;
+  } else {
+    dayShop.forEach(r => {
+      html += `<div class="pay-row">
+        <div><strong>${r.name || r.id}</strong> <span style="color:var(--muted)">(${r.device} &bull; ${r.paymentMode || 'UPI'})</span></div>
+        <div style="font-weight:700;color:var(--green-txt)">${INR(r.amountPaid)} <span style="font-size:10px;color:var(--muted)">/ ${INR(r.totalBill)}</span></div>
+      </div>`;
+    });
+    dayUC.forEach(j => {
+      const jNet = (Number(j.payout)||0) - (Number(j.deduction)||0) - (Number(j.travel)||0) - (Number(j.parts)||0);
+      html += `<div class="pay-row">
+        <div><strong>UC: ${j.area}</strong> <span style="color:var(--muted)">(${j.id})</span></div>
+        <div style="font-weight:700;color:var(--blue-txt)">${INR(jNet)}</div>
+      </div>`;
+    });
+  }
+  html += `</div></div>`;
+
+  // ALL-TIME SUMMARY
+  html += `<div class="section-bar"><h2>All-Time Summary</h2></div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Total Shop Billing</div><div class="val">${INR(shopBilling)}</div><div class="meta">${state.data.shop.length} job cards</div></div>
+    <div class="kpi"><div class="label">UC Net Earnings</div><div class="val">${INR(ucNet)}</div><div class="meta">${state.data.uc.length} UC jobs</div></div>
+    <div class="kpi"><div class="label">Total Expenses</div><div class="val" style="color:var(--red-txt)">${INR(totalExp)}</div><div class="meta">${state.data.expenses.length} entries</div></div>
+    <div class="kpi dark"><div class="label">Net Profit</div><div class="val">${INR(netProfit)}</div><div class="meta">Shop + UC - Personal Exp</div></div>
+    <div class="kpi"><div class="label">Pending Shop</div><div class="val" style="color:var(--amber-txt)">${INR(shopPending)}</div><div class="meta">To collect</div></div>
+    <div class="kpi"><div class="label">Notify Ready</div><div class="val" style="color:var(--green-txt)">${readyJobs.length}</div><div class="meta">Ready for pickup</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:8px;">Income vs Expenses</div>
+    <div style="font-size:12px;display:flex;justify-content:space-between;"><span>Gross Income (Shop + UC Net)</span><strong>${INR(shopBilling + ucNet)}</strong></div>
+    <div class="bar-wrap"><div class="bar-fill" style="width:${Math.round(((shopBilling + ucNet)/maxVal)*100)}%;background:var(--navy);"></div></div>
+    <div style="font-size:12px;display:flex;justify-content:space-between;margin-top:8px;"><span>Total Expenses</span><strong>${INR(totalExp)}</strong></div>
+    <div class="bar-wrap"><div class="bar-fill" style="width:${Math.round((totalExp/maxVal)*100)}%;background:#dc2626;"></div></div>
+  </div>
+  <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
+    <div class="kpi"><div class="label">Spare Parts Cost</div><div class="val">${INR(partsTotal)}</div></div>
+    <div class="kpi"><div class="label">Data Backups</div><div class="val">${backupGB.toFixed(1)} GB</div></div>
+  </div>`;
+  return html;
+}
+
+function renderShop() {
+  let html = `<div class="section-bar"><h2>Shop Customers (${state.data.shop.length})</h2><button class="btn-add" onclick="openShopModal()">+ Add Job</button></div>`;
+  if (!state.data.shop.length) return html + `<div class="empty">No shop jobs yet.</div>`;
+  html += state.data.shop.map((r, i) => {
+    const pending = Math.max(0, (Number(r.totalBill)||0) - (Number(r.amountPaid)||0));
+    const profit = (Number(r.totalBill)||0) - (Number(r.partsCost)||0);
+    return `<div class="card">
+      <div class="card-head">
+        <div><div class="card-title">${r.id} &bull; ${r.name}</div><div class="card-sub">${r.date} &bull; ${r.device} &mdash; ${r.service}</div></div>
+        ${statusBadge(r.status)}
+      </div>
+      <div class="row-meta">
+        <span>Bill: <strong>${INR(r.totalBill)}</strong></span>
+        <span>Paid: <strong>${INR(r.amountPaid)}</strong></span>
+        <span>Pending: <strong style="color:${pending>0?'var(--red-txt)':'var(--green-txt)'}">${INR(pending)}</strong></span>
+        <span>Profit: <strong>${INR(profit)}</strong></span>
+        <span>Tech: ${r.tech}</span>
+      </div>
+      <div class="card-actions">
+        ${r.status === 'Ready' ? `<a class="btn-wa" href="${buildWhatsAppUrl(r)}" target="_blank">&#128172; Notify Customer on WhatsApp</a>` : ''}
+        <button class="btn-outline" onclick="openShopModal(${i})">Edit</button>
+        <button class="btn-danger" onclick="deleteItem('shop', ${i})">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+  return html;
+}
+
+function renderUC() {
+  const tmrJobs = getTomorrowUCJobs();
+  let html = `<div class="section-bar"><h2>Urban Company Jobs (${state.data.uc.length})</h2><button class="btn-add" onclick="openUCModal()">+ Add UC Job</button></div>`;
+  if (tmrJobs.length > 0) {
+    html += `<div class="alert-banner"><div><strong>&#9200; Due Tomorrow: ${tmrJobs.length}</strong><span>${tmrJobs.map(j => `${j.id} (${j.area}, ${j.slot})`).join(' | ')}</span></div></div>`;
+  }
+  html += state.data.uc.map((j, i) => {
+    const net = (Number(j.payout)||0) - (Number(j.deduction)||0) - (Number(j.travel)||0) - (Number(j.parts)||0);
+    return `<div class="card">
+      <div class="card-head">
+        <div><div class="card-title">${j.id} &bull; ${j.area}</div><div class="card-sub">${j.date} &bull; ${j.slot} &mdash; ${j.service}</div></div>
+        ${statusBadge(j.status)}
+      </div>
+      <div class="row-meta">
+        <span>Payout: <strong>${INR(j.payout)}</strong></span>
+        <span>Ded: ${INR(j.deduction)}</span>
+        <span>Fuel: ${INR(j.travel)}</span>
+        <span>Net: <strong style="color:var(--green-txt)">${INR(net)}</strong></span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-outline" onclick="openUCModal(${i})">Edit</button>
+        <button class="btn-danger" onclick="deleteItem('uc', ${i})">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+  return html;
+}
+
+function renderExpenses() {
+  let html = `<div class="section-bar"><h2>Daily Expenses (${state.data.expenses.length})</h2><button class="btn-add" onclick="openExpenseModal()">+ Add Expense</button></div>`;
+  html += state.data.expenses.map((e, i) => `<div class="card">
+    <div class="card-head">
+      <div><div class="card-title">${e.desc}</div><div class="card-sub">${e.date} &bull; ${e.type} &bull; ${e.category} (${e.mode})</div></div>
+      <strong style="color:var(--red-txt);font-size:15px;">${INR(e.amount)}</strong>
+    </div>
+    <div class="card-actions">
+      <button class="btn-danger" onclick="deleteItem('expenses', ${i})">Delete</button>
+    </div>
+  </div>`).join('');
+  return html;
+}
+
+function renderParts() {
+  let html = `<div class="section-bar"><h2>Spare Parts &amp; Warranty (${state.data.parts.length})</h2><button class="btn-add" onclick="openPartModal()">+ Add Part</button></div>`;
+  html += state.data.parts.map((p, i) => {
+    const dEnd = addMonths(p.purchaseDate, p.dealerWarranty);
+    const cEnd = addMonths(p.installDate, p.customerWarranty);
+    const active = cEnd && cEnd >= todayStr();
+    return `<div class="card">
+      <div class="card-head">
+        <div><div class="card-title">${p.id} &bull; ${p.name}</div><div class="card-sub">${p.dealer} &rarr; ${p.channel} (${p.customerRef || 'In Stock'})</div></div>
+        ${statusBadge(active ? 'Active' : 'Expired')}
+      </div>
+      <div class="row-meta">
+        <span>Cost: <strong>${INR(p.cost)}</strong></span>
+        <span>Dealer Wty Ends: ${dEnd || '-'}</span>
+        <span>Customer Wty Ends: ${cEnd || '-'}</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn-danger" onclick="deleteItem('parts', ${i})">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+  return html;
+}
+
+function renderMore() {
+  let html = `<div class="section-bar"><h2>Backup &amp; Restore</h2></div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:8px;">Keep Your Data Safe</div>
+    <div class="card-sub" style="margin-bottom:10px;">All entries stay privately on your phone. Export a JSON backup weekly and import it anytime.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-add" onclick="exportJSON()">&#128190; Export JSON Backup</button>
+      <label class="btn-outline" style="cursor:pointer;">&#128194; Import JSON Backup <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)"></label>
+      <button class="btn-outline" onclick="exportCSV()">&#128196; Export Shop CSV</button>
+    </div>
+  </div>
+  <div class="section-bar" style="margin-top:14px;"><h2>Daily Activities (${state.data.activities.length})</h2><button class="btn-add" onclick="openActivityModal()">+ Add</button></div>`;
+  html += state.data.activities.map((a, i) => `<div class="card">
+    <div class="card-head">
+      <div><div class="card-title">${a.task}</div><div class="card-sub">${a.date} &bull; ${a.time} &bull; ${a.category}</div></div>
+      ${statusBadge(a.status)}
+    </div>
+    <div class="card-actions"><button class="btn-danger" onclick="deleteItem('activities', ${i})">Delete</button></div>
+  </div>`).join('');
+  html += `<div class="section-bar" style="margin-top:14px;"><h2>Customer Data Backups (${state.data.backups.length})</h2><button class="btn-add" onclick="openBackupModal()">+ Add</button></div>`;
+  html += state.data.backups.map((b, i) => `<div class="card">
+    <div class="card-head">
+      <div><div class="card-title">${b.id} &bull; ${b.customer} (${b.sizeGB} GB)</div><div class="card-sub">${b.device} &bull; ${b.location}</div></div>
+      ${statusBadge(b.status)}
+    </div>
+    <div class="card-actions"><button class="btn-danger" onclick="deleteItem('backups', ${i})">Delete</button></div>
+  </div>`).join('');
+  return html;
+}
+
+function deleteItem(key, idx) {
+  if (!confirm('Delete this entry?')) return;
+  state.data[key].splice(idx, 1);
+  saveData();
+  render();
+  showToast('Deleted.');
+}
+
+function openModal(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+function openQuickAdd() {
+  openShopModal();
+}
+
+function openShopModal(idx = null) {
+  const r = idx !== null ? state.data.shop[idx] : { id: 'RC-' + (1001 + state.data.shop.length), date: todayStr(), name: '', phone: '', device: '', service: 'Walk-in Repair', tech: 'Pavan', status: 'Received', partsCost: 0, totalBill: 0, amountPaid: 0, paymentMode: 'UPI', notes: '' };
+  openModal(`<h3>${idx !== null ? 'Edit' : 'Add'} Shop Job</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Job ID</label><input id="s_id" value="${r.id}"></div>
+      <div class="form-group"><label>Date</label><input type="date" id="s_date" value="${r.date}"></div>
+      <div class="form-group"><label>Customer Name</label><input id="s_name" value="${r.name}"></div>
+      <div class="form-group"><label>Phone (10 digits)</label><input id="s_phone" value="${r.phone}"></div>
+      <div class="form-group full"><label>Device / Brand</label><input id="s_device" value="${r.device}"></div>
+      <div class="form-group full"><label>Service Type</label><select id="s_service">
+        ${['\u20B9249 Doorstep Health Check','Walk-in Repair','Chip-Level Repair','OS / SSD Upgrade','Data Recovery','AMC / Bulk Service'].map(o => `<option ${r.service===o?'selected':''}>${o}</option>`).join('')}
+      </select></div>
+      <div class="form-group"><label>Technician</label><select id="s_tech">${['Pavan','Tech 1','Tech 2','Tech 3'].map(o => `<option ${r.tech===o?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div class="form-group"><label>Status</label><select id="s_status">${['Enquiry','Received','Diagnosing','Waiting for Parts','Ready','Delivered'].map(o => `<option ${r.status===o?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div class="form-group"><label>Parts Cost (\u20B9)</label><input type="number" id="s_parts" value="${r.partsCost}"></div>
+      <div class="form-group"><label>Total Bill (\u20B9)</label><input type="number" id="s_bill" value="${r.totalBill}"></div>
+      <div class="form-group"><label>Amount Paid (\u20B9)</label><input type="number" id="s_paid" value="${r.amountPaid}"></div>
+      <div class="form-group"><label>Payment Mode</label><select id="s_mode">${['UPI','Cash','Card','Bank Transfer','Pending'].map(o => `<option ${r.paymentMode===o?'selected':''}>${o}</option>`).join('')}</select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn-add" onclick="saveShop(${idx})">Save Job</button>
+    </div>`);
+}
+function saveShop(idx) {
+  const rec = {
+    id: document.getElementById('s_id').value.trim(),
+    date: document.getElementById('s_date').value,
+    name: document.getElementById('s_name').value.trim(),
+    phone: document.getElementById('s_phone').value.trim(),
+    device: document.getElementById('s_device').value.trim(),
+    service: document.getElementById('s_service').value,
+    tech: document.getElementById('s_tech').value,
+    status: document.getElementById('s_status').value,
+    partsCost: Number(document.getElementById('s_parts').value) || 0,
+    totalBill: Number(document.getElementById('s_bill').value) || 0,
+    amountPaid: Number(document.getElementById('s_paid').value) || 0,
+    paymentMode: document.getElementById('s_mode').value,
+    notes: ''
+  };
+  if (idx !== null && idx !== 'null') state.data.shop[idx] = rec;
+  else state.data.shop.unshift(rec);
+  saveData();
+  closeModal();
+  render();
+  if (rec.status === 'Ready' && rec.phone) {
+    if (confirm(`Status is Ready! Send WhatsApp pickup message to ${rec.name}?`)) {
+      window.open(buildWhatsAppUrl(rec), '_blank');
+    }
+  } else {
+    showToast('Shop job saved!');
+  }
+}
+
+function openUCModal(idx = null) {
+  const j = idx !== null ? state.data.uc[idx] : { id: 'UC-' + Math.floor(10000+Math.random()*90000), date: tomorrowStr(), slot: '10:00 AM', area: '', service: 'Laptop Servicing', payout: 0, deduction: 0, travel: 0, parts: 0, status: 'Scheduled' };
+  openModal(`<h3>${idx !== null ? 'Edit' : 'Add'} UC Job</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Job ID</label><input id="u_id" value="${j.id}"></div>
+      <div class="form-group"><label>Date</label><input type="date" id="u_date" value="${j.date}"></div>
+      <div class="form-group"><label>Slot Time</label><input id="u_slot" value="${j.slot}"></div>
+      <div class="form-group"><label>Area</label><input id="u_area" value="${j.area}"></div>
+      <div class="form-group full"><label>Service</label><input id="u_srv" value="${j.service}"></div>
+      <div class="form-group"><label>Gross Payout (\u20B9)</label><input type="number" id="u_pay" value="${j.payout}"></div>
+      <div class="form-group"><label>UC Deduction (\u20B9)</label><input type="number" id="u_ded" value="${j.deduction}"></div>
+      <div class="form-group"><label>Fuel (\u20B9)</label><input type="number" id="u_fuel" value="${j.travel}"></div>
+      <div class="form-group"><label>Parts (\u20B9)</label><input type="number" id="u_parts" value="${j.parts}"></div>
+      <div class="form-group full"><label>Status</label><select id="u_status">${['Scheduled','Completed','Rescheduled','Cancelled'].map(o => `<option ${j.status===o?'selected':''}>${o}</option>`).join('')}</select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn-add" onclick="saveUC(${idx})">Save UC Job</button>
+    </div>`);
+}
+function saveUC(idx) {
+  const rec = {
+    id: document.getElementById('u_id').value.trim(),
+    date: document.getElementById('u_date').value,
+    slot: document.getElementById('u_slot').value.trim(),
+    area: document.getElementById('u_area').value.trim(),
+    service: document.getElementById('u_srv').value.trim(),
+    payout: Number(document.getElementById('u_pay').value) || 0,
+    deduction: Number(document.getElementById('u_ded').value) || 0,
+    travel: Number(document.getElementById('u_fuel').value) || 0,
+    parts: Number(document.getElementById('u_parts').value) || 0,
+    status: document.getElementById('u_status').value
+  };
+  if (idx !== null && idx !== 'null') state.data.uc[idx] = rec;
+  else state.data.uc.unshift(rec);
+  saveData();
+  closeModal();
+  render();
+  showToast('UC job saved!');
+}
+
+function openExpenseModal() {
+  openModal(`<h3>Add Expense</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Date</label><input type="date" id="e_date" value="${todayStr()}"></div>
+      <div class="form-group"><label>Type</label><select id="e_type"><option>Shop - REALTEK</option><option>Urban Company</option><option>Personal</option></select></div>
+      <div class="form-group"><label>Category</label><select id="e_cat"><option>Spare Parts</option><option>Fuel / Travel</option><option>Food / Groceries</option><option>Marketing / Ads</option><option>Utilities</option><option>Other</option></select></div>
+      <div class="form-group"><label>Amount (\u20B9)</label><input type="number" id="e_amt" value="0"></div>
+      <div class="form-group full"><label>Description</label><input id="e_desc" placeholder="What was it for?"></div>
+      <div class="form-group full"><label>Payment Mode</label><select id="e_mode"><option>UPI</option><option>Cash</option><option>Card</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-add" onclick="saveExpense()">Save</button></div>`);
+}
+function saveExpense() {
+  state.data.expenses.unshift({
+    id: 'EX-' + Date.now(),
+    date: document.getElementById('e_date').value,
+    type: document.getElementById('e_type').value,
+    category: document.getElementById('e_cat').value,
+    amount: Number(document.getElementById('e_amt').value) || 0,
+    desc: document.getElementById('e_desc').value.trim(),
+    mode: document.getElementById('e_mode').value
+  });
+  saveData(); closeModal(); render(); showToast('Expense saved!');
+}
+
+function openPartModal() {
+  openModal(`<h3>Add Spare Part</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Part ID</label><input id="p_id" value="SP-${state.data.parts.length+1}"></div>
+      <div class="form-group"><label>Purchase Date</label><input type="date" id="p_pdate" value="${todayStr()}"></div>
+      <div class="form-group full"><label>Dealer / Supplier</label><input id="p_dealer" placeholder="e.g. CTC Secunderabad"></div>
+      <div class="form-group full"><label>Part Name</label><input id="p_name" placeholder="e.g. 512GB NVMe SSD"></div>
+      <div class="form-group"><label>Cost (\u20B9)</label><input type="number" id="p_cost" value="0"></div>
+      <div class="form-group"><label>Channel</label><select id="p_ch"><option>Shop - REALTEK</option><option>Urban Company</option><option>In Stock</option></select></div>
+      <div class="form-group"><label>Customer / Job ID</label><input id="p_ref" placeholder="RC-1001"></div>
+      <div class="form-group"><label>Install Date</label><input type="date" id="p_idate" value="${todayStr()}"></div>
+      <div class="form-group"><label>Dealer Wty (Mos)</label><input type="number" id="p_dw" value="12"></div>
+      <div class="form-group"><label>Customer Wty (Mos)</label><input type="number" id="p_cw" value="6"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-add" onclick="savePart()">Save</button></div>`);
+}
+function savePart() {
+  state.data.parts.unshift({
+    id: document.getElementById('p_id').value.trim(),
+    purchaseDate: document.getElementById('p_pdate').value,
+    dealer: document.getElementById('p_dealer').value.trim(),
+    name: document.getElementById('p_name').value.trim(),
+    cost: Number(document.getElementById('p_cost').value) || 0,
+    channel: document.getElementById('p_ch').value,
+    customerRef: document.getElementById('p_ref').value.trim(),
+    installDate: document.getElementById('p_idate').value,
+    dealerWarranty: Number(document.getElementById('p_dw').value) || 0,
+    customerWarranty: Number(document.getElementById('p_cw').value) || 0
+  });
+  saveData(); closeModal(); render(); showToast('Part saved!');
+}
+
+function openActivityModal() {
+  openModal(`<h3>Add Activity</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Date</label><input type="date" id="a_date" value="${todayStr()}"></div>
+      <div class="form-group"><label>Time</label><input id="a_time" value="09:00 AM"></div>
+      <div class="form-group full"><label>Category</label><select id="a_cat"><option>Gym / Fitness</option><option>Shop - REALTEK</option><option>Urban Company</option><option>Personal</option></select></div>
+      <div class="form-group full"><label>Task</label><input id="a_task"></div>
+      <div class="form-group full"><label>Status</label><select id="a_status"><option>Completed</option><option>In Progress</option><option>Pending</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-add" onclick="saveActivity()">Save</button></div>`);
+}
+function saveActivity() {
+  state.data.activities.unshift({ id: 'AC-' + Date.now(), date: document.getElementById('a_date').value, time: document.getElementById('a_time').value, category: document.getElementById('a_cat').value, task: document.getElementById('a_task').value.trim(), status: document.getElementById('a_status').value });
+  saveData(); closeModal(); render(); showToast('Activity saved!');
+}
+
+function openBackupModal() {
+  openModal(`<h3>Add Customer Data Backup</h3>
+    <div class="form-grid">
+      <div class="form-group"><label>Backup ID</label><input id="b_id" value="BK-${state.data.backups.length+1}"></div>
+      <div class="form-group"><label>Date</label><input type="date" id="b_date" value="${todayStr()}"></div>
+      <div class="form-group"><label>Customer</label><input id="b_cust"></div>
+      <div class="form-group"><label>Phone</label><input id="b_phone"></div>
+      <div class="form-group"><label>Device</label><input id="b_dev"></div>
+      <div class="form-group"><label>Size (GB)</label><input type="number" step="0.1" id="b_size" value="0"></div>
+      <div class="form-group full"><label>Storage Location</label><select id="b_loc"><option>Shop External HDD 1</option><option>Shop External HDD 2</option><option>Shop NAS / Server</option><option>Customer Own Drive</option></select></div>
+      <div class="form-group full"><label>Status</label><select id="b_status"><option>Backed Up</option><option>Restored</option><option>Handed Over</option><option>Safely Deleted</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal()">Cancel</button><button class="btn-add" onclick="saveBackup()">Save</button></div>`);
+}
+function saveBackup() {
+  state.data.backups.unshift({ id: document.getElementById('b_id').value.trim(), date: document.getElementById('b_date').value, customer: document.getElementById('b_cust').value.trim(), phone: document.getElementById('b_phone').value.trim(), device: document.getElementById('b_dev').value.trim(), sizeGB: Number(document.getElementById('b_size').value)||0, location: document.getElementById('b_loc').value, status: document.getElementById('b_status').value });
+  saveData(); closeModal(); render(); showToast('Backup log saved!');
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `realtek_uc_backup_${todayStr()}.json`;
+  a.click();
+}
+function importJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && parsed.shop && parsed.uc) {
+        state.data = parsed;
+        saveData();
+        render();
+        showToast('Backup restored successfully!');
+      } else {
+        showToast('Invalid backup file.');
+      }
+    } catch (err) {
+      showToast('Could not read JSON file.');
+    }
+  };
+  reader.readAsText(file);
+}
+function exportCSV() {
+  const rows = [['Job ID','Date','Customer','Phone','Device','Service','Status','Total Bill','Paid','Parts Cost']];
+  state.data.shop.forEach(r => rows.push([r.id, r.date, r.name, r.phone, r.device, r.service, r.status, r.totalBill, r.amountPaid, r.partsCost]));
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `realtek_shop_jobs_${todayStr()}.csv`;
+  a.click();
+}
+
+render();
+</script>
+</body>
+</html>
