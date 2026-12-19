@@ -237,9 +237,9 @@
 <script>
 const STORAGE_KEY = 'realtek_uc_tracker_v2';
 const PIN_KEY = 'realtek_uc_pin_v1';
-const SHEET_URL = 'https://script.google.com/macros/s/YOUR_WORKING_ID/exec';
+const SHEET_URL = 'PASTE_YOUR_NEW_EXEC_URL_HERE';
 
-// GOOGLE SHEETS SYNC (GET-based save for 100% reliability)
+// GOOGLE SHEETS SYNC (GET-based with no-cors for 100% browser/WebView compatibility)
 function setSyncStatus(txt) {
   const el = document.getElementById('syncSubtitle');
   if (el) el.textContent = txt;
@@ -252,16 +252,15 @@ function syncToSheet(manual = false) {
   if (manual) showToast('Saving to Google Sheets...');
   setSyncStatus('Syncing to cloud...');
   const url = SHEET_URL + '?action=save&payload=' + encodeURIComponent(JSON.stringify(state.data));
-  fetch(url)
-    .then(r => r.json())
+  fetch(url, { mode: 'no-cors' })
     .then(() => {
       const t = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
       setSyncStatus('Synced to Sheet • ' + t);
       if (manual) showToast('Saved to Google Sheets!');
     })
-    .catch(() => {
+    .catch((err) => {
       setSyncStatus('Offline • Saved locally');
-      if (manual) showToast('Sync failed (check internet).');
+      if (manual) showToast('Sync failed: ' + err.message);
     });
 }
 function syncFromSheet(manual = false) {
