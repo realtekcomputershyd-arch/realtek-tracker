@@ -40,12 +40,12 @@
   }
   header h1 { font-size: 16px; font-weight: 700; }
   header .sub { font-size: 11px; opacity: 0.85; }
-  .header-actions { display: flex; gap: 8px; }
+  .header-actions { display: flex; gap: 6px; }
   .btn-sm {
     background: rgba(255,255,255,0.18);
     color: #fff;
     border: 1px solid rgba(255,255,255,0.3);
-    padding: 6px 10px;
+    padding: 6px 9px;
     border-radius: 6px;
     font-size: 12px;
     font-weight: 600;
@@ -53,6 +53,56 @@
   }
   .btn-sm.primary { background: #fff; color: var(--navy); border: none; }
   .container { max-width: 960px; margin: 0 auto; padding: 12px; }
+  /* PIN Lock Screen */
+  #pinScreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(160deg, var(--navy-dark), var(--slate));
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    color: #fff;
+  }
+  #pinScreen.hidden { display: none; }
+  .pin-brand { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+  .pin-sub { font-size: 13px; opacity: 0.85; margin-bottom: 22px; text-align: center; }
+  .pin-dots { display: flex; gap: 14px; margin-bottom: 14px; }
+  .pin-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.7);
+    transition: background 0.15s;
+  }
+  .pin-dot.filled { background: #fff; border-color: #fff; }
+  .pin-err { font-size: 12px; color: #fecaca; min-height: 18px; margin-bottom: 14px; font-weight: 600; }
+  .pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 72px);
+    gap: 14px;
+  }
+  .pin-key {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 24px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pin-key:active { background: rgba(255,255,255,0.3); }
+  .pin-key.empty { background: transparent; border: none; pointer-events: none; }
+  .pin-key.small { font-size: 14px; }
+
   .alert-banner {
     background: var(--amber-bg);
     border: 1px solid #f5d061;
@@ -325,13 +375,41 @@
 </head>
 <body>
 
+<!-- PIN LOCK OVERLAY -->
+<div id="pinScreen">
+  <div class="pin-brand">&#128274; REALTEK &amp; UC Tracker</div>
+  <div class="pin-sub" id="pinPrompt">Enter your 4-digit PIN</div>
+  <div class="pin-dots">
+    <div class="pin-dot" id="dot0"></div>
+    <div class="pin-dot" id="dot1"></div>
+    <div class="pin-dot" id="dot2"></div>
+    <div class="pin-dot" id="dot3"></div>
+  </div>
+  <div class="pin-err" id="pinError"></div>
+  <div class="pin-pad">
+    <button class="pin-key" onclick="pinPress('1')">1</button>
+    <button class="pin-key" onclick="pinPress('2')">2</button>
+    <button class="pin-key" onclick="pinPress('3')">3</button>
+    <button class="pin-key" onclick="pinPress('4')">4</button>
+    <button class="pin-key" onclick="pinPress('5')">5</button>
+    <button class="pin-key" onclick="pinPress('6')">6</button>
+    <button class="pin-key" onclick="pinPress('7')">7</button>
+    <button class="pin-key" onclick="pinPress('8')">8</button>
+    <button class="pin-key" onclick="pinPress('9')">9</button>
+    <button class="pin-key empty"></button>
+    <button class="pin-key" onclick="pinPress('0')">0</button>
+    <button class="pin-key small" onclick="pinBackspace()">&#9003;</button>
+  </div>
+</div>
+
 <header>
   <div>
     <h1>REALTEK &amp; UC Tracker</h1>
     <div class="sub">Miyapur, Hyderabad &bull; Offline-Ready</div>
   </div>
   <div class="header-actions">
-    <button class="btn-sm" onclick="requestBrowserNotifications(true)">&#128276; Alert</button>
+    <button class="btn-sm" title="Lock App" onclick="lockApp()">&#128274;</button>
+    <button class="btn-sm" onclick="requestBrowserNotifications(true)">&#128276;</button>
     <button class="btn-sm primary" onclick="openQuickAdd()">+ Add</button>
   </div>
 </header>
@@ -354,6 +432,102 @@
 
 <script>
 const STORAGE_KEY = 'realtek_uc_tracker_v2';
+const PIN_KEY = 'realtek_uc_pin_v1';
+
+// PIN STATE
+let pinInput = '';
+let pinMode = 'unlock'; // 'unlock' | 'setup' | 'confirm'
+let tempPin = '';
+
+function initPinScreen() {
+  const savedPin = localStorage.getItem(PIN_KEY);
+  const screen = document.getElementById('pinScreen');
+  const prompt = document.getElementById('pinPrompt');
+  const err = document.getElementById('pinError');
+  pinInput = '';
+  err.textContent = '';
+  updatePinDots();
+  if (!savedPin) {
+    pinMode = 'setup';
+    prompt.textContent = 'Set a new 4-digit PIN to protect your accounts';
+  } else {
+    pinMode = 'unlock';
+    prompt.textContent = 'Enter your 4-digit PIN';
+  }
+  screen.classList.remove('hidden');
+}
+function lockApp() {
+  initPinScreen();
+}
+function startChangePin() {
+  pinInput = '';
+  tempPin = '';
+  pinMode = 'setup';
+  document.getElementById('pinPrompt').textContent = 'Enter a NEW 4-digit PIN';
+  document.getElementById('pinError').textContent = '';
+  updatePinDots();
+  document.getElementById('pinScreen').classList.remove('hidden');
+}
+function updatePinDots() {
+  for (let i = 0; i < 4; i++) {
+    document.getElementById('dot' + i).classList.toggle('filled', i < pinInput.length);
+  }
+}
+function pinBackspace() {
+  pinInput = pinInput.slice(0, -1);
+  updatePinDots();
+}
+function pinPress(digit) {
+  if (pinInput.length >= 4) return;
+  pinInput += digit;
+  updatePinDots();
+  if (pinInput.length === 4) {
+    setTimeout(handlePinComplete, 120);
+  }
+}
+function handlePinComplete() {
+  const err = document.getElementById('pinError');
+  const prompt = document.getElementById('pinPrompt');
+  const savedPin = localStorage.getItem(PIN_KEY);
+
+  if (pinMode === 'setup') {
+    tempPin = pinInput;
+    pinInput = '';
+    pinMode = 'confirm';
+    err.textContent = '';
+    prompt.textContent = 'Re-enter the 4-digit PIN to confirm';
+    updatePinDots();
+    return;
+  }
+  if (pinMode === 'confirm') {
+    if (pinInput === tempPin) {
+      localStorage.setItem(PIN_KEY, pinInput);
+      document.getElementById('pinScreen').classList.add('hidden');
+      showToast('PIN saved successfully!');
+      render();
+    } else {
+      err.textContent = 'PINs did not match. Try again.';
+      pinInput = '';
+      tempPin = '';
+      pinMode = 'setup';
+      prompt.textContent = 'Set a new 4-digit PIN';
+      updatePinDots();
+    }
+    return;
+  }
+  // unlock
+  if (pinInput === savedPin) {
+    document.getElementById('pinScreen').classList.add('hidden');
+    err.textContent = '';
+    pinInput = '';
+    updatePinDots();
+    render();
+  } else {
+    err.textContent = 'Incorrect PIN. Try again.';
+    pinInput = '';
+    updatePinDots();
+  }
+}
 
 function todayStr() {
   return new Date().toISOString().split('T')[0];
@@ -509,7 +683,6 @@ function renderDashboard() {
   const d = state.selectedDate || todayStr();
   const isToday = d === todayStr();
 
-  // Selected day account calculations
   const dayShop = state.data.shop.filter(r => r.date === d);
   const dayShopPaid = dayShop.reduce((s, r) => s + (Number(r.amountPaid) || 0), 0);
   const dayUC = state.data.uc.filter(j => j.date === d && j.status === 'Completed');
@@ -519,7 +692,6 @@ function renderDashboard() {
   const dayParts = state.data.parts.filter(p => p.purchaseDate === d).reduce((s, p) => s + (Number(p.cost) || 0), 0);
   const dayProfit = dayMoneyIn - dayExp - dayParts;
 
-  // All-time totals
   const shopBilling = state.data.shop.reduce((s, r) => s + (Number(r.totalBill) || 0), 0);
   const shopPending = state.data.shop.reduce((s, r) => s + Math.max(0, (Number(r.totalBill) || 0) - (Number(r.amountPaid) || 0)), 0);
   const shopProfit = state.data.shop.reduce((s, r) => s + ((Number(r.totalBill) || 0) - (Number(r.partsCost) || 0)), 0);
@@ -542,7 +714,6 @@ function renderDashboard() {
     </div>`;
   }
 
-  // TODAY'S ACCOUNT BOX
   html += `<div class="daily-box">
     <div class="daily-head">
       <h2>&#128179; ${isToday ? "Today's Account" : "Account for " + d}</h2>
@@ -576,7 +747,6 @@ function renderDashboard() {
   }
   html += `</div></div>`;
 
-  // ALL-TIME SUMMARY
   html += `<div class="section-bar"><h2>All-Time Summary</h2></div>
   <div class="kpi-grid">
     <div class="kpi"><div class="label">Total Shop Billing</div><div class="val">${INR(shopBilling)}</div><div class="meta">${state.data.shop.length} job cards</div></div>
@@ -695,7 +865,16 @@ function renderParts() {
 }
 
 function renderMore() {
-  let html = `<div class="section-bar"><h2>Backup &amp; Restore</h2></div>
+  let html = `<div class="section-bar"><h2>Security &amp; PIN Lock</h2></div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:6px;">4-Digit App PIN</div>
+    <div class="card-sub" style="margin-bottom:10px;">Protect your shop accounts and customer details on your phone.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-add" onclick="startChangePin()">&#128273; Change PIN</button>
+      <button class="btn-outline" onclick="lockApp()">&#128274; Lock App Now</button>
+    </div>
+  </div>
+  <div class="section-bar" style="margin-top:14px;"><h2>Backup &amp; Restore</h2></div>
   <div class="card">
     <div class="card-title" style="margin-bottom:8px;">Keep Your Data Safe</div>
     <div class="card-sub" style="margin-bottom:10px;">All entries stay privately on your phone. Export a JSON backup weekly and import it anytime.</div>
@@ -969,7 +1148,7 @@ function exportCSV() {
   a.click();
 }
 
-render();
+initPinScreen();
 </script>
 </body>
 </html>
