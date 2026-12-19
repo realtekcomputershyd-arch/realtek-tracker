@@ -405,9 +405,10 @@
 <header>
   <div>
     <h1>REALTEK &amp; UC Tracker</h1>
-    <div class="sub">Miyapur, Hyderabad &bull; Offline-Ready</div>
+    <div class="sub" id="syncSubtitle">Miyapur, Hyderabad &bull; Cloud Sync Ready</div>
   </div>
   <div class="header-actions">
+    <button class="btn-sm" title="Sync to Cloud" onclick="syncToSheet(true)">&#9729;&#65039;</button>
     <button class="btn-sm" title="Lock App" onclick="lockApp()">&#128274;</button>
     <button class="btn-sm" onclick="requestBrowserNotifications(true)">&#128276;</button>
     <button class="btn-sm primary" onclick="openQuickAdd()">+ Add</button>
@@ -433,10 +434,59 @@
 <script>
 const STORAGE_KEY = 'realtek_uc_tracker_v2';
 const PIN_KEY = 'realtek_uc_pin_v1';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbw6eUSByjwUMiHjGTzZwiyq4l4PEFxte3F4ftVEHTeAUfHvdeVmuNtlLfFWoQq4cNMz/exec';
+
+// GOOGLE SHEETS SYNC
+function setSyncStatus(txt) {
+  const el = document.getElementById('syncSubtitle');
+  if (el) el.textContent = txt;
+}
+function syncToSheet(manual = false) {
+  if (!SHEET_URL) return;
+  if (manual) showToast('Saving to Google Sheets...');
+  setSyncStatus('Syncing to cloud...');
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(state.data)
+  }).then(() => {
+    const t = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    setSyncStatus('Synced to Sheet • ' + t);
+    if (manual) showToast('Saved to Google Sheets!');
+  }).catch(() => {
+    setSyncStatus('Offline • Saved locally');
+    if (manual) showToast('Sync failed (check internet).');
+  });
+}
+function syncFromSheet(manual = false) {
+  if (!SHEET_URL) return;
+  if (manual) showToast('Loading from Google Sheets...');
+  setSyncStatus('Loading from cloud...');
+  fetch(SHEET_URL)
+    .then(r => r.json())
+    .then(parsed => {
+      if (parsed && parsed.shop && parsed.uc) {
+        state.data = parsed;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+        render();
+        const t = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        setSyncStatus('Loaded from Sheet • ' + t);
+        if (manual) showToast('Synced from Google Sheets!');
+      } else {
+        setSyncStatus('Cloud ready • No remote data yet');
+        if (manual) showToast('Sheet is empty. Tap Push first.');
+      }
+    })
+    .catch(() => {
+      setSyncStatus('Offline • Using local data');
+      if (manual) showToast('Could not load from Sheet.');
+    });
+}
 
 // PIN STATE
 let pinInput = '';
-let pinMode = 'unlock'; // 'unlock' | 'setup' | 'confirm'
+let pinMode = 'unlock';
 let tempPin = '';
 
 function initPinScreen() {
@@ -515,7 +565,6 @@ function handlePinComplete() {
     }
     return;
   }
-  // unlock
   if (pinInput === savedPin) {
     document.getElementById('pinScreen').classList.add('hidden');
     err.textContent = '';
@@ -580,6 +629,7 @@ function loadData() {
 }
 function saveData() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
+  syncToSheet(false);
 }
 function showToast(msg) {
   const el = document.getElementById('toast');
@@ -865,7 +915,16 @@ function renderParts() {
 }
 
 function renderMore() {
-  let html = `<div class="section-bar"><h2>Security &amp; PIN Lock</h2></div>
+  let html = `<div class="section-bar"><h2>Google Sheets Cloud Sync</h2></div>
+  <div class="card">
+    <div class="card-title" style="margin-bottom:6px;">Live Cloud Backup</div>
+    <div class="card-sub" style="margin-bottom:10px;">Every save automatically pushes to your Google Sheet. Use these buttons anytime to sync manually.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-add" onclick="syncToSheet(true)">&#9729;&#65039; Push to Sheet (Upload)</button>
+      <button class="btn-outline" onclick="syncFromSheet(true)">&#128260; Pull from Sheet (Download)</button>
+    </div>
+  </div>
+  <div class="section-bar" style="margin-top:14px;"><h2>Security &amp; PIN Lock</h2></div>
   <div class="card">
     <div class="card-title" style="margin-bottom:6px;">4-Digit App PIN</div>
     <div class="card-sub" style="margin-bottom:10px;">Protect your shop accounts and customer details on your phone.</div>
@@ -876,8 +935,8 @@ function renderMore() {
   </div>
   <div class="section-bar" style="margin-top:14px;"><h2>Backup &amp; Restore</h2></div>
   <div class="card">
-    <div class="card-title" style="margin-bottom:8px;">Keep Your Data Safe</div>
-    <div class="card-sub" style="margin-bottom:10px;">All entries stay privately on your phone. Export a JSON backup weekly and import it anytime.</div>
+    <div class="card-title" style="margin-bottom:8px;">Offline File Backups</div>
+    <div class="card-sub" style="margin-bottom:10px;">Export a JSON backup weekly or download your Shop Jobs as CSV for Excel.</div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <button class="btn-add" onclick="exportJSON()">&#128190; Export JSON Backup</button>
       <label class="btn-outline" style="cursor:pointer;">&#128194; Import JSON Backup <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)"></label>
@@ -972,7 +1031,7 @@ function saveShop(idx) {
       window.open(buildWhatsAppUrl(rec), '_blank');
     }
   } else {
-    showToast('Shop job saved!');
+    showToast('Shop job saved & syncing!');
   }
 }
 
@@ -1014,7 +1073,7 @@ function saveUC(idx) {
   saveData();
   closeModal();
   render();
-  showToast('UC job saved!');
+  showToast('UC job saved & syncing!');
 }
 
 function openExpenseModal() {
@@ -1039,7 +1098,7 @@ function saveExpense() {
     desc: document.getElementById('e_desc').value.trim(),
     mode: document.getElementById('e_mode').value
   });
-  saveData(); closeModal(); render(); showToast('Expense saved!');
+  saveData(); closeModal(); render(); showToast('Expense saved & syncing!');
 }
 
 function openPartModal() {
@@ -1071,7 +1130,7 @@ function savePart() {
     dealerWarranty: Number(document.getElementById('p_dw').value) || 0,
     customerWarranty: Number(document.getElementById('p_cw').value) || 0
   });
-  saveData(); closeModal(); render(); showToast('Part saved!');
+  saveData(); closeModal(); render(); showToast('Part saved & syncing!');
 }
 
 function openActivityModal() {
@@ -1087,7 +1146,7 @@ function openActivityModal() {
 }
 function saveActivity() {
   state.data.activities.unshift({ id: 'AC-' + Date.now(), date: document.getElementById('a_date').value, time: document.getElementById('a_time').value, category: document.getElementById('a_cat').value, task: document.getElementById('a_task').value.trim(), status: document.getElementById('a_status').value });
-  saveData(); closeModal(); render(); showToast('Activity saved!');
+  saveData(); closeModal(); render(); showToast('Activity saved & syncing!');
 }
 
 function openBackupModal() {
@@ -1106,7 +1165,7 @@ function openBackupModal() {
 }
 function saveBackup() {
   state.data.backups.unshift({ id: document.getElementById('b_id').value.trim(), date: document.getElementById('b_date').value, customer: document.getElementById('b_cust').value.trim(), phone: document.getElementById('b_phone').value.trim(), device: document.getElementById('b_dev').value.trim(), sizeGB: Number(document.getElementById('b_size').value)||0, location: document.getElementById('b_loc').value, status: document.getElementById('b_status').value });
-  saveData(); closeModal(); render(); showToast('Backup log saved!');
+  saveData(); closeModal(); render(); showToast('Backup log saved & syncing!');
 }
 
 function exportJSON() {
@@ -1127,7 +1186,7 @@ function importJSON(event) {
         state.data = parsed;
         saveData();
         render();
-        showToast('Backup restored successfully!');
+        showToast('Backup restored & synced!');
       } else {
         showToast('Invalid backup file.');
       }
