@@ -237,33 +237,38 @@
 <script>
 const STORAGE_KEY = 'realtek_uc_tracker_v2';
 const PIN_KEY = 'realtek_uc_pin_v1';
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbw6eUSByjwUMiHjGTzZwiyq4l4PEFxte3F4ftVEHTeAUfHvdeVmuNtlLfFWoQq4cNMz/exec';
+const SHEET_URL = 'PASTE_YOUR_NEW_EXEC_URL_HERE';
 
-// GOOGLE SHEETS SYNC (form-data POST for reliable Apps Script compatibility)
+// GOOGLE SHEETS SYNC (GET-based save for 100% reliability)
 function setSyncStatus(txt) {
   const el = document.getElementById('syncSubtitle');
   if (el) el.textContent = txt;
 }
 function syncToSheet(manual = false) {
-  if (!SHEET_URL) return;
+  if (!SHEET_URL || SHEET_URL.includes('PASTE_YOUR_NEW')) {
+    if (manual) showToast('Paste your new /exec URL in SHEET_URL first.');
+    return;
+  }
   if (manual) showToast('Saving to Google Sheets...');
   setSyncStatus('Syncing to cloud...');
-  const payload = JSON.stringify(state.data);
-  fetch(SHEET_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    body: new URLSearchParams({ payload: payload })
-  }).then(() => {
-    const t = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-    setSyncStatus('Synced to Sheet • ' + t);
-    if (manual) showToast('Sent to Google Sheets!');
-  }).catch((err) => {
-    setSyncStatus('Offline • Saved locally');
-    if (manual) showToast('Sync failed: ' + err.message);
-  });
+  const url = SHEET_URL + '?action=save&payload=' + encodeURIComponent(JSON.stringify(state.data));
+  fetch(url)
+    .then(r => r.json())
+    .then(() => {
+      const t = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+      setSyncStatus('Synced to Sheet • ' + t);
+      if (manual) showToast('Saved to Google Sheets!');
+    })
+    .catch(() => {
+      setSyncStatus('Offline • Saved locally');
+      if (manual) showToast('Sync failed (check internet).');
+    });
 }
 function syncFromSheet(manual = false) {
-  if (!SHEET_URL) return;
+  if (!SHEET_URL || SHEET_URL.includes('PASTE_YOUR_NEW')) {
+    if (manual) showToast('Paste your new /exec URL in SHEET_URL first.');
+    return;
+  }
   if (manual) showToast('Loading from Google Sheets...');
   setSyncStatus('Loading from cloud...');
   fetch(SHEET_URL + '?t=' + Date.now())
