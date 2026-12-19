@@ -79,11 +79,7 @@
   }
   .pin-dot.filled { background: #fff; border-color: #fff; }
   .pin-err { font-size: 12px; color: #fecaca; min-height: 18px; margin-bottom: 14px; font-weight: 600; }
-  .pin-pad {
-    display: grid;
-    grid-template-columns: repeat(3, 72px);
-    gap: 14px;
-  }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; }
   .pin-key {
     width: 72px;
     height: 72px;
@@ -118,255 +114,63 @@
   }
   .alert-banner strong { display: block; font-size: 13px; margin-bottom: 2px; }
   .alert-banner span { font-size: 12px; }
-  .btn-amber {
-    background: #d97706;
-    color: #fff;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .daily-box {
-    background: var(--card);
-    border: 2px solid var(--navy);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 14px;
-  }
-  .daily-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
+  .btn-amber { background: #d97706; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .daily-box { background: var(--card); border: 2px solid var(--navy); border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+  .daily-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .daily-head h2 { font-size: 15px; color: var(--navy); font-weight: 700; }
-  .date-picker {
-    padding: 5px 8px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--navy-dark);
-    background: #f8fafc;
-  }
-  .mini-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 10px;
-  }
+  .date-picker { padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--navy-dark); background: #f8fafc; }
+  .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
   @media (min-width: 640px) { .mini-grid { grid-template-columns: repeat(4, 1fr); } }
-  .mini-kpi {
-    background: #f8fafc;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 8px 10px;
-  }
+  .mini-kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
   .mini-kpi .lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
   .mini-kpi .v { font-size: 16px; font-weight: 700; margin-top: 2px; }
   .pay-list { border-top: 1px solid var(--border); padding-top: 8px; }
   .pay-list-title { font-size: 12px; font-weight: 700; color: var(--navy-dark); margin-bottom: 6px; }
-  .pay-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    padding: 5px 0;
-    border-bottom: 1px dashed var(--border);
-  }
+  .pay-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 5px 0; border-bottom: 1px dashed var(--border); }
   .pay-row:last-child { border-bottom: none; }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  @media (min-width: 640px) {
-    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
-  }
-  .kpi {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
   .kpi.dark { background: var(--navy); color: #fff; border-color: var(--navy); }
   .kpi .label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
   .kpi.dark .label { color: rgba(255,255,255,0.8); }
   .kpi .val { font-size: 20px; font-weight: 700; }
   .kpi .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .kpi.dark .meta { color: rgba(255,255,255,0.75); }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  .card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
   .card-title { font-size: 14px; font-weight: 700; color: var(--navy-dark); }
   .card-sub { font-size: 12px; color: var(--muted); }
-  .badge {
-    display: inline-block;
-    padding: 3px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
   .b-green { background: var(--green-bg); color: var(--green-txt); }
   .b-amber { background: var(--amber-bg); color: var(--amber-txt); }
   .b-red { background: var(--red-bg); color: var(--red-txt); }
   .b-blue { background: var(--blue-bg); color: var(--blue-txt); }
-  .row-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 12px;
-    margin-top: 6px;
-    color: var(--text);
-  }
-  .card-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
-    flex-wrap: wrap;
-  }
-  .btn-wa {
-    background: var(--wa);
-    color: #fff;
-    border: none;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .btn-outline {
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .btn-danger {
-    background: var(--red-bg);
-    border: 1px solid #f5c2c0;
-    color: var(--red-txt);
-    padding: 6px 10px;
-    border-radius: 6px;
-    font-size: 12px;
-    cursor: pointer;
-  }
-  .section-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
+  .row-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-top: 6px; color: var(--text); }
+  .card-actions { display: flex; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .btn-wa { background: var(--wa); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+  .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+  .btn-danger { background: var(--red-bg); border: 1px solid #f5c2c0; color: var(--red-txt); padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+  .section-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .section-bar h2 { font-size: 15px; font-weight: 700; color: var(--navy-dark); }
-  .btn-add {
-    background: var(--navy);
-    color: #fff;
-    border: none;
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  nav.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
-    padding: 6px 0 8px;
-    z-index: 60;
-  }
-  nav.bottom-nav button {
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 600;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    cursor: pointer;
-    padding: 4px 8px;
-  }
+  .btn-add { background: var(--navy); color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  nav.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 6px 0 8px; z-index: 60; }
+  nav.bottom-nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px 8px; }
   nav.bottom-nav button.active { color: var(--navy); }
   nav.bottom-nav .ico { font-size: 16px; }
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-    z-index: 100;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: flex-end; justify-content: center; z-index: 100; }
   @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
   .modal-backdrop.open { display: flex; }
-  .modal {
-    background: #fff;
-    width: 100%;
-    max-width: 520px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 14px 14px 0 0;
-    padding: 16px;
-  }
+  .modal { background: #fff; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; border-radius: 14px 14px 0 0; padding: 16px; }
   @media (min-width: 640px) { .modal { border-radius: 14px; } }
   .modal h3 { font-size: 16px; margin-bottom: 12px; color: var(--navy-dark); }
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
   .form-group.full { grid-column: span 2; }
   .form-group label { font-size: 12px; font-weight: 600; color: var(--muted); }
-  .form-group input, .form-group select, .form-group textarea {
-    padding: 8px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 13px;
-    width: 100%;
-  }
+  .form-group input, .form-group select, .form-group textarea { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; width: 100%; }
   .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
-  .toast {
-    position: fixed;
-    bottom: 84px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #1a202c;
-    color: #fff;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    display: none;
-    z-index: 200;
-  }
+  .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); background: #1a202c; color: #fff; padding: 8px 14px; border-radius: 999px; font-size: 12px; display: none; z-index: 200; }
   .toast.show { display: block; }
   .bar-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 4px; }
   .bar-fill { height: 100%; border-radius: 999px; }
@@ -375,7 +179,6 @@
 </head>
 <body>
 
-<!-- PIN LOCK OVERLAY -->
 <div id="pinScreen">
   <div class="pin-brand">&#128274; REALTEK &amp; UC Tracker</div>
   <div class="pin-sub" id="pinPrompt">Enter your 4-digit PIN</div>
@@ -436,7 +239,7 @@ const STORAGE_KEY = 'realtek_uc_tracker_v2';
 const PIN_KEY = 'realtek_uc_pin_v1';
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbw6eUSByjwUMiHjGTzZwiyq4l4PEFxte3F4ftVEHTeAUfHvdeVmuNtlLfFWoQq4cNMz/exec';
 
-// GOOGLE SHEETS SYNC
+// GOOGLE SHEETS SYNC (form-data POST for reliable Apps Script compatibility)
 function setSyncStatus(txt) {
   const el = document.getElementById('syncSubtitle');
   if (el) el.textContent = txt;
@@ -445,25 +248,25 @@ function syncToSheet(manual = false) {
   if (!SHEET_URL) return;
   if (manual) showToast('Saving to Google Sheets...');
   setSyncStatus('Syncing to cloud...');
+  const payload = JSON.stringify(state.data);
   fetch(SHEET_URL, {
     method: 'POST',
     mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(state.data)
+    body: new URLSearchParams({ payload: payload })
   }).then(() => {
     const t = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
     setSyncStatus('Synced to Sheet • ' + t);
-    if (manual) showToast('Saved to Google Sheets!');
-  }).catch(() => {
+    if (manual) showToast('Sent to Google Sheets!');
+  }).catch((err) => {
     setSyncStatus('Offline • Saved locally');
-    if (manual) showToast('Sync failed (check internet).');
+    if (manual) showToast('Sync failed: ' + err.message);
   });
 }
 function syncFromSheet(manual = false) {
   if (!SHEET_URL) return;
   if (manual) showToast('Loading from Google Sheets...');
   setSyncStatus('Loading from cloud...');
-  fetch(SHEET_URL)
+  fetch(SHEET_URL + '?t=' + Date.now())
     .then(r => r.json())
     .then(parsed => {
       if (parsed && parsed.shop && parsed.uc) {
@@ -474,7 +277,7 @@ function syncFromSheet(manual = false) {
         setSyncStatus('Loaded from Sheet • ' + t);
         if (manual) showToast('Synced from Google Sheets!');
       } else {
-        setSyncStatus('Cloud ready • No remote data yet');
+        setSyncStatus('Cloud ready • Sheet is empty');
         if (manual) showToast('Sheet is empty. Tap Push first.');
       }
     })
@@ -506,13 +309,9 @@ function initPinScreen() {
   }
   screen.classList.remove('hidden');
 }
-function lockApp() {
-  initPinScreen();
-}
+function lockApp() { initPinScreen(); }
 function startChangePin() {
-  pinInput = '';
-  tempPin = '';
-  pinMode = 'setup';
+  pinInput = ''; tempPin = ''; pinMode = 'setup';
   document.getElementById('pinPrompt').textContent = 'Enter a NEW 4-digit PIN';
   document.getElementById('pinError').textContent = '';
   updatePinDots();
@@ -523,67 +322,46 @@ function updatePinDots() {
     document.getElementById('dot' + i).classList.toggle('filled', i < pinInput.length);
   }
 }
-function pinBackspace() {
-  pinInput = pinInput.slice(0, -1);
-  updatePinDots();
-}
+function pinBackspace() { pinInput = pinInput.slice(0, -1); updatePinDots(); }
 function pinPress(digit) {
   if (pinInput.length >= 4) return;
   pinInput += digit;
   updatePinDots();
-  if (pinInput.length === 4) {
-    setTimeout(handlePinComplete, 120);
-  }
+  if (pinInput.length === 4) setTimeout(handlePinComplete, 120);
 }
 function handlePinComplete() {
   const err = document.getElementById('pinError');
   const prompt = document.getElementById('pinPrompt');
   const savedPin = localStorage.getItem(PIN_KEY);
-
   if (pinMode === 'setup') {
-    tempPin = pinInput;
-    pinInput = '';
-    pinMode = 'confirm';
-    err.textContent = '';
+    tempPin = pinInput; pinInput = ''; pinMode = 'confirm'; err.textContent = '';
     prompt.textContent = 'Re-enter the 4-digit PIN to confirm';
-    updatePinDots();
-    return;
+    updatePinDots(); return;
   }
   if (pinMode === 'confirm') {
     if (pinInput === tempPin) {
       localStorage.setItem(PIN_KEY, pinInput);
       document.getElementById('pinScreen').classList.add('hidden');
-      showToast('PIN saved successfully!');
-      render();
+      showToast('PIN saved successfully!'); render();
     } else {
       err.textContent = 'PINs did not match. Try again.';
-      pinInput = '';
-      tempPin = '';
-      pinMode = 'setup';
-      prompt.textContent = 'Set a new 4-digit PIN';
-      updatePinDots();
+      pinInput = ''; tempPin = ''; pinMode = 'setup';
+      prompt.textContent = 'Set a new 4-digit PIN'; updatePinDots();
     }
     return;
   }
   if (pinInput === savedPin) {
     document.getElementById('pinScreen').classList.add('hidden');
-    err.textContent = '';
-    pinInput = '';
-    updatePinDots();
-    render();
+    err.textContent = ''; pinInput = ''; updatePinDots(); render();
   } else {
     err.textContent = 'Incorrect PIN. Try again.';
-    pinInput = '';
-    updatePinDots();
+    pinInput = ''; updatePinDots();
   }
 }
 
-function todayStr() {
-  return new Date().toISOString().split('T')[0];
-}
+function todayStr() { return new Date().toISOString().split('T')[0]; }
 function tomorrowStr() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
+  const d = new Date(); d.setDate(d.getDate() + 1);
   return d.toISOString().split('T')[0];
 }
 const INR = (n) => '\u20B9' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
@@ -595,8 +373,8 @@ const DEFAULT_DATA = {
     { id: 'RC-1003', date: todayStr(), name: 'Kiran Kumar', phone: '9000100000', device: 'HP Pavilion Gaming', service: 'Chip-Level Repair', tech: 'Pavan', status: 'Waiting for Parts', partsCost: 1500, totalBill: 3800, amountPaid: 1000, paymentMode: 'Cash', notes: 'Charging IC ordered' }
   ],
   uc: [
-    { id: 'UC-90412', date: todayStr(), slot: '11:30 AM', area: 'Miyapur Main Rd', service: 'Laptop Servicing / Thermal Paste', payout: 799, deduction: 150, travel: 80, parts: 120, status: 'Completed', rating: 5 },
-    { id: 'UC-90430', date: tomorrowStr(), slot: '05:30 PM', area: 'Bachupally', service: 'Keyboard / Battery Replacement', payout: 950, deduction: 180, travel: 90, parts: 0, status: 'Scheduled', rating: '' }
+    { id: 'UC-90412', date: todayStr(), slot: '11:30 AM', customer: 'Anil Sharma', phone: '9849000001', area: 'Miyapur Main Rd', service: 'Laptop Servicing / Thermal Paste', payout: 799, deduction: 150, travel: 80, parts: 120, status: 'Completed', rating: 5 },
+    { id: 'UC-90430', date: tomorrowStr(), slot: '05:30 PM', customer: 'Priya Nair', phone: '9849000002', area: 'Bachupally', service: 'Keyboard / Battery Replacement', payout: 950, deduction: 180, travel: 90, parts: 0, status: 'Scheduled', rating: '' }
   ],
   expenses: [
     { id: 'EX-1', date: todayStr(), type: 'Shop - REALTEK', category: 'Spare Parts', desc: '512GB NVMe SSD & Thermal Paste', amount: 3200, mode: 'UPI' },
@@ -614,11 +392,7 @@ const DEFAULT_DATA = {
   ]
 };
 
-let state = {
-  tab: 'dashboard',
-  selectedDate: todayStr(),
-  data: loadData()
-};
+let state = { tab: 'dashboard', selectedDate: todayStr(), data: loadData() };
 
 function loadData() {
   try {
@@ -633,8 +407,7 @@ function saveData() {
 }
 function showToast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
+  el.textContent = msg; el.classList.add('show');
   setTimeout(() => el.classList.remove('show'), 2500);
 }
 function sanitizePhone(phone) {
@@ -658,45 +431,28 @@ function getReadyShopJobs() {
 }
 function addMonths(dateStr, months) {
   if (!dateStr || !months) return '';
-  const d = new Date(dateStr);
-  d.setMonth(d.getMonth() + Number(months));
+  const d = new Date(dateStr); d.setMonth(d.getMonth() + Number(months));
   return d.toISOString().split('T')[0];
 }
 function requestBrowserNotifications(forceTest = false) {
-  if (!('Notification' in window)) {
-    showToast('In-app alerts active (browser popups blocked here).');
-    return;
-  }
-  if (Notification.permission === 'granted') {
-    fireTomorrowUCNotification(forceTest);
-    return;
-  }
+  if (!('Notification' in window)) { showToast('In-app alerts active.'); return; }
+  if (Notification.permission === 'granted') { fireTomorrowUCNotification(forceTest); return; }
   Notification.requestPermission().then(perm => {
-    if (perm === 'granted') {
-      showToast('Phone notifications enabled!');
-      fireTomorrowUCNotification(forceTest);
-    } else {
-      showToast('Notification permission denied.');
-    }
+    if (perm === 'granted') { showToast('Notifications enabled!'); fireTomorrowUCNotification(forceTest); }
+    else showToast('Notification permission denied.');
   });
 }
 function fireTomorrowUCNotification(forceTest = false) {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
   const jobs = getTomorrowUCJobs();
   if (jobs.length === 0) {
-    if (forceTest) {
-      new Notification('REALTEK & UC Reminder', { body: 'No UC jobs scheduled for tomorrow (' + tomorrowStr() + ').' });
-      showToast('Test notification sent.');
-    }
+    if (forceTest) { new Notification('REALTEK & UC Reminder', { body: 'No UC jobs scheduled for tomorrow.' }); showToast('Test notification sent.'); }
     return;
   }
   const first = jobs[0];
   const title = jobs.length === 1 ? `UC Job Tomorrow: ${first.id}` : `${jobs.length} UC Jobs Due Tomorrow`;
-  const body = jobs.length === 1 ? `${first.area} \u2022 ${first.slot} \u2014 ${first.service}` : jobs.map(j => `${j.id}: ${j.area} (${j.slot})`).join('\n');
-  try {
-    new Notification(title, { body });
-    if (forceTest) showToast('Tomorrow alert notification sent!');
-  } catch (e) {}
+  const body = jobs.length === 1 ? `${first.customer || first.area} \u2022 ${first.slot} \u2014 ${first.service}` : jobs.map(j => `${j.id}: ${j.customer || j.area} (${j.slot})`).join('\n');
+  try { new Notification(title, { body }); if (forceTest) showToast('Alert sent!'); } catch (e) {}
 }
 
 function statusBadge(s) {
@@ -708,16 +464,12 @@ function statusBadge(s) {
   };
   return `<span class="badge ${map[s] || 'b-blue'}">${s}</span>`;
 }
-
 function switchTab(tab) {
   state.tab = tab;
   document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   render();
 }
-function changeAccountDate(val) {
-  state.selectedDate = val || todayStr();
-  render();
-}
+function changeAccountDate(val) { state.selectedDate = val || todayStr(); render(); }
 
 function render() {
   const app = document.getElementById('app');
@@ -732,25 +484,24 @@ function render() {
 function renderDashboard() {
   const d = state.selectedDate || todayStr();
   const isToday = d === todayStr();
-
   const dayShop = state.data.shop.filter(r => r.date === d);
   const dayShopPaid = dayShop.reduce((s, r) => s + (Number(r.amountPaid) || 0), 0);
   const dayUC = state.data.uc.filter(j => j.date === d && j.status === 'Completed');
-  const dayUCNet = dayUC.reduce((s, j) => s + ((Number(j.payout) || 0) - (Number(j.deduction) || 0) - (Number(j.travel) || 0) - (Number(j.parts) || 0)), 0);
+  const dayUCNet = dayUC.reduce((s, j) => s + ((Number(j.payout)||0) - (Number(j.deduction)||0) - (Number(j.travel)||0) - (Number(j.parts)||0)), 0);
   const dayMoneyIn = dayShopPaid + dayUCNet;
-  const dayExp = state.data.expenses.filter(e => e.date === d).reduce((s, e) => s + (Number(e.amount) || 0), 0);
-  const dayParts = state.data.parts.filter(p => p.purchaseDate === d).reduce((s, p) => s + (Number(p.cost) || 0), 0);
+  const dayExp = state.data.expenses.filter(e => e.date === d).reduce((s, e) => s + (Number(e.amount)||0), 0);
+  const dayParts = state.data.parts.filter(p => p.purchaseDate === d).reduce((s, p) => s + (Number(p.cost)||0), 0);
   const dayProfit = dayMoneyIn - dayExp - dayParts;
 
-  const shopBilling = state.data.shop.reduce((s, r) => s + (Number(r.totalBill) || 0), 0);
-  const shopPending = state.data.shop.reduce((s, r) => s + Math.max(0, (Number(r.totalBill) || 0) - (Number(r.amountPaid) || 0)), 0);
-  const shopProfit = state.data.shop.reduce((s, r) => s + ((Number(r.totalBill) || 0) - (Number(r.partsCost) || 0)), 0);
-  const ucNet = state.data.uc.reduce((s, j) => s + ((Number(j.payout) || 0) - (Number(j.deduction) || 0) - (Number(j.travel) || 0) - (Number(j.parts) || 0)), 0);
-  const totalExp = state.data.expenses.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-  const personalExp = state.data.expenses.filter(e => e.type === 'Personal').reduce((s, e) => s + (Number(e.amount) || 0), 0);
+  const shopBilling = state.data.shop.reduce((s, r) => s + (Number(r.totalBill)||0), 0);
+  const shopPending = state.data.shop.reduce((s, r) => s + Math.max(0, (Number(r.totalBill)||0) - (Number(r.amountPaid)||0)), 0);
+  const shopProfit = state.data.shop.reduce((s, r) => s + ((Number(r.totalBill)||0) - (Number(r.partsCost)||0)), 0);
+  const ucNet = state.data.uc.reduce((s, j) => s + ((Number(j.payout)||0) - (Number(j.deduction)||0) - (Number(j.travel)||0) - (Number(j.parts)||0)), 0);
+  const totalExp = state.data.expenses.reduce((s, e) => s + (Number(e.amount)||0), 0);
+  const personalExp = state.data.expenses.filter(e => e.type === 'Personal').reduce((s, e) => s + (Number(e.amount)||0), 0);
   const netProfit = shopProfit + ucNet - personalExp;
-  const partsTotal = state.data.parts.reduce((s, p) => s + (Number(p.cost) || 0), 0);
-  const backupGB = state.data.backups.reduce((s, b) => s + (Number(b.sizeGB) || 0), 0);
+  const partsTotal = state.data.parts.reduce((s, p) => s + (Number(p.cost)||0), 0);
+  const backupGB = state.data.backups.reduce((s, b) => s + (Number(b.sizeGB)||0), 0);
   const readyJobs = getReadyShopJobs();
   const tmrJobs = getTomorrowUCJobs();
   const maxVal = Math.max(shopBilling + ucNet, totalExp, 1);
@@ -759,11 +510,10 @@ function renderDashboard() {
   if (tmrJobs.length > 0) {
     html += `<div class="alert-banner">
       <div><strong>&#9200; ${tmrJobs.length} UC Job${tmrJobs.length > 1 ? 's' : ''} Due Tomorrow (${tomorrowStr()})</strong>
-      <span>${tmrJobs.map(j => `${j.id} \u2022 ${j.area} (${j.slot})`).join(' | ')}</span></div>
+      <span>${tmrJobs.map(j => `${j.id} \u2022 ${j.customer ? j.customer + ', ' : ''}${j.area} (${j.slot})`).join(' | ')}</span></div>
       <button class="btn-amber" onclick="requestBrowserNotifications(true)">Enable / Test Alert</button>
     </div>`;
   }
-
   html += `<div class="daily-box">
     <div class="daily-head">
       <h2>&#128179; ${isToday ? "Today's Account" : "Account for " + d}</h2>
@@ -777,7 +527,6 @@ function renderDashboard() {
     </div>
     <div class="pay-list">
       <div class="pay-list-title">Who Paid You (${d})</div>`;
-
   if (dayShop.length === 0 && dayUC.length === 0) {
     html += `<div class="empty">No payments recorded on ${d}.</div>`;
   } else {
@@ -790,7 +539,7 @@ function renderDashboard() {
     dayUC.forEach(j => {
       const jNet = (Number(j.payout)||0) - (Number(j.deduction)||0) - (Number(j.travel)||0) - (Number(j.parts)||0);
       html += `<div class="pay-row">
-        <div><strong>UC: ${j.area}</strong> <span style="color:var(--muted)">(${j.id})</span></div>
+        <div><strong>UC: ${j.customer || j.area}</strong> <span style="color:var(--muted)">(${j.id} &bull; ${j.area})</span></div>
         <div style="font-weight:700;color:var(--blue-txt)">${INR(jNet)}</div>
       </div>`;
     });
@@ -852,13 +601,16 @@ function renderUC() {
   const tmrJobs = getTomorrowUCJobs();
   let html = `<div class="section-bar"><h2>Urban Company Jobs (${state.data.uc.length})</h2><button class="btn-add" onclick="openUCModal()">+ Add UC Job</button></div>`;
   if (tmrJobs.length > 0) {
-    html += `<div class="alert-banner"><div><strong>&#9200; Due Tomorrow: ${tmrJobs.length}</strong><span>${tmrJobs.map(j => `${j.id} (${j.area}, ${j.slot})`).join(' | ')}</span></div></div>`;
+    html += `<div class="alert-banner"><div><strong>&#9200; Due Tomorrow: ${tmrJobs.length}</strong><span>${tmrJobs.map(j => `${j.id} (${j.customer || j.area}, ${j.slot})`).join(' | ')}</span></div></div>`;
   }
   html += state.data.uc.map((j, i) => {
     const net = (Number(j.payout)||0) - (Number(j.deduction)||0) - (Number(j.travel)||0) - (Number(j.parts)||0);
     return `<div class="card">
       <div class="card-head">
-        <div><div class="card-title">${j.id} &bull; ${j.area}</div><div class="card-sub">${j.date} &bull; ${j.slot} &mdash; ${j.service}</div></div>
+        <div>
+          <div class="card-title">${j.id} &bull; ${j.customer ? j.customer + ' — ' : ''}${j.area}</div>
+          <div class="card-sub">${j.date} &bull; ${j.slot} &mdash; ${j.service}${j.phone ? ' &bull; ' + j.phone : ''}</div>
+        </div>
         ${statusBadge(j.status)}
       </div>
       <div class="row-meta">
@@ -883,9 +635,7 @@ function renderExpenses() {
       <div><div class="card-title">${e.desc}</div><div class="card-sub">${e.date} &bull; ${e.type} &bull; ${e.category} (${e.mode})</div></div>
       <strong style="color:var(--red-txt);font-size:15px;">${INR(e.amount)}</strong>
     </div>
-    <div class="card-actions">
-      <button class="btn-danger" onclick="deleteItem('expenses', ${i})">Delete</button>
-    </div>
+    <div class="card-actions"><button class="btn-danger" onclick="deleteItem('expenses', ${i})">Delete</button></div>
   </div>`).join('');
   return html;
 }
@@ -906,9 +656,7 @@ function renderParts() {
         <span>Dealer Wty Ends: ${dEnd || '-'}</span>
         <span>Customer Wty Ends: ${cEnd || '-'}</span>
       </div>
-      <div class="card-actions">
-        <button class="btn-danger" onclick="deleteItem('parts', ${i})">Delete</button>
-      </div>
+      <div class="card-actions"><button class="btn-danger" onclick="deleteItem('parts', ${i})">Delete</button></div>
     </div>`;
   }).join('');
   return html;
@@ -964,22 +712,14 @@ function renderMore() {
 
 function deleteItem(key, idx) {
   if (!confirm('Delete this entry?')) return;
-  state.data[key].splice(idx, 1);
-  saveData();
-  render();
-  showToast('Deleted.');
+  state.data[key].splice(idx, 1); saveData(); render(); showToast('Deleted.');
 }
-
 function openModal(html) {
   document.getElementById('modalContent').innerHTML = html;
   document.getElementById('modalBackdrop').classList.add('open');
 }
-function closeModal() {
-  document.getElementById('modalBackdrop').classList.remove('open');
-}
-function openQuickAdd() {
-  openShopModal();
-}
+function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+function openQuickAdd() { openShopModal(); }
 
 function openShopModal(idx = null) {
   const r = idx !== null ? state.data.shop[idx] : { id: 'RC-' + (1001 + state.data.shop.length), date: todayStr(), name: '', phone: '', device: '', service: 'Walk-in Repair', tech: 'Pavan', status: 'Received', partsCost: 0, totalBill: 0, amountPaid: 0, paymentMode: 'UPI', notes: '' };
@@ -1023,24 +763,20 @@ function saveShop(idx) {
   };
   if (idx !== null && idx !== 'null') state.data.shop[idx] = rec;
   else state.data.shop.unshift(rec);
-  saveData();
-  closeModal();
-  render();
+  saveData(); closeModal(); render();
   if (rec.status === 'Ready' && rec.phone) {
-    if (confirm(`Status is Ready! Send WhatsApp pickup message to ${rec.name}?`)) {
-      window.open(buildWhatsAppUrl(rec), '_blank');
-    }
-  } else {
-    showToast('Shop job saved & syncing!');
-  }
+    if (confirm(`Status is Ready! Send WhatsApp pickup message to ${rec.name}?`)) window.open(buildWhatsAppUrl(rec), '_blank');
+  } else showToast('Shop job saved & syncing!');
 }
 
 function openUCModal(idx = null) {
-  const j = idx !== null ? state.data.uc[idx] : { id: 'UC-' + Math.floor(10000+Math.random()*90000), date: tomorrowStr(), slot: '10:00 AM', area: '', service: 'Laptop Servicing', payout: 0, deduction: 0, travel: 0, parts: 0, status: 'Scheduled' };
+  const j = idx !== null ? state.data.uc[idx] : { id: 'UC-' + Math.floor(10000+Math.random()*90000), date: tomorrowStr(), slot: '10:00 AM', customer: '', phone: '', area: '', service: 'Laptop Servicing', payout: 0, deduction: 0, travel: 0, parts: 0, status: 'Scheduled' };
   openModal(`<h3>${idx !== null ? 'Edit' : 'Add'} UC Job</h3>
     <div class="form-grid">
       <div class="form-group"><label>Job ID</label><input id="u_id" value="${j.id}"></div>
       <div class="form-group"><label>Date</label><input type="date" id="u_date" value="${j.date}"></div>
+      <div class="form-group"><label>Customer Name</label><input id="u_cust" value="${j.customer || ''}" placeholder="e.g. Anil Sharma"></div>
+      <div class="form-group"><label>Phone (optional)</label><input id="u_phone" value="${j.phone || ''}" placeholder="10 digits"></div>
       <div class="form-group"><label>Slot Time</label><input id="u_slot" value="${j.slot}"></div>
       <div class="form-group"><label>Area</label><input id="u_area" value="${j.area}"></div>
       <div class="form-group full"><label>Service</label><input id="u_srv" value="${j.service}"></div>
@@ -1059,6 +795,8 @@ function saveUC(idx) {
   const rec = {
     id: document.getElementById('u_id').value.trim(),
     date: document.getElementById('u_date').value,
+    customer: document.getElementById('u_cust').value.trim(),
+    phone: document.getElementById('u_phone').value.trim(),
     slot: document.getElementById('u_slot').value.trim(),
     area: document.getElementById('u_area').value.trim(),
     service: document.getElementById('u_srv').value.trim(),
@@ -1070,10 +808,7 @@ function saveUC(idx) {
   };
   if (idx !== null && idx !== 'null') state.data.uc[idx] = rec;
   else state.data.uc.unshift(rec);
-  saveData();
-  closeModal();
-  render();
-  showToast('UC job saved & syncing!');
+  saveData(); closeModal(); render(); showToast('UC job saved & syncing!');
 }
 
 function openExpenseModal() {
@@ -1090,13 +825,9 @@ function openExpenseModal() {
 }
 function saveExpense() {
   state.data.expenses.unshift({
-    id: 'EX-' + Date.now(),
-    date: document.getElementById('e_date').value,
-    type: document.getElementById('e_type').value,
-    category: document.getElementById('e_cat').value,
-    amount: Number(document.getElementById('e_amt').value) || 0,
-    desc: document.getElementById('e_desc').value.trim(),
-    mode: document.getElementById('e_mode').value
+    id: 'EX-' + Date.now(), date: document.getElementById('e_date').value, type: document.getElementById('e_type').value,
+    category: document.getElementById('e_cat').value, amount: Number(document.getElementById('e_amt').value) || 0,
+    desc: document.getElementById('e_desc').value.trim(), mode: document.getElementById('e_mode').value
   });
   saveData(); closeModal(); render(); showToast('Expense saved & syncing!');
 }
@@ -1119,16 +850,11 @@ function openPartModal() {
 }
 function savePart() {
   state.data.parts.unshift({
-    id: document.getElementById('p_id').value.trim(),
-    purchaseDate: document.getElementById('p_pdate').value,
-    dealer: document.getElementById('p_dealer').value.trim(),
-    name: document.getElementById('p_name').value.trim(),
-    cost: Number(document.getElementById('p_cost').value) || 0,
-    channel: document.getElementById('p_ch').value,
-    customerRef: document.getElementById('p_ref').value.trim(),
-    installDate: document.getElementById('p_idate').value,
-    dealerWarranty: Number(document.getElementById('p_dw').value) || 0,
-    customerWarranty: Number(document.getElementById('p_cw').value) || 0
+    id: document.getElementById('p_id').value.trim(), purchaseDate: document.getElementById('p_pdate').value,
+    dealer: document.getElementById('p_dealer').value.trim(), name: document.getElementById('p_name').value.trim(),
+    cost: Number(document.getElementById('p_cost').value) || 0, channel: document.getElementById('p_ch').value,
+    customerRef: document.getElementById('p_ref').value.trim(), installDate: document.getElementById('p_idate').value,
+    dealerWarranty: Number(document.getElementById('p_dw').value) || 0, customerWarranty: Number(document.getElementById('p_cw').value) || 0
   });
   saveData(); closeModal(); render(); showToast('Part saved & syncing!');
 }
@@ -1170,29 +896,19 @@ function saveBackup() {
 
 function exportJSON() {
   const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `realtek_uc_backup_${todayStr()}.json`;
-  a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `realtek_uc_backup_${todayStr()}.json`; a.click();
 }
 function importJSON(event) {
-  const file = event.target.files[0];
-  if (!file) return;
+  const file = event.target.files[0]; if (!file) return;
   const reader = new FileReader();
   reader.onload = function(e) {
     try {
       const parsed = JSON.parse(e.target.result);
       if (parsed && parsed.shop && parsed.uc) {
-        state.data = parsed;
-        saveData();
-        render();
-        showToast('Backup restored & synced!');
-      } else {
-        showToast('Invalid backup file.');
-      }
-    } catch (err) {
-      showToast('Could not read JSON file.');
-    }
+        state.data = parsed; saveData(); render(); showToast('Backup restored & synced!');
+      } else showToast('Invalid backup file.');
+    } catch (err) { showToast('Could not read JSON file.'); }
   };
   reader.readAsText(file);
 }
@@ -1201,10 +917,8 @@ function exportCSV() {
   state.data.shop.forEach(r => rows.push([r.id, r.date, r.name, r.phone, r.device, r.service, r.status, r.totalBill, r.amountPaid, r.partsCost]));
   const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `realtek_shop_jobs_${todayStr()}.csv`;
-  a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `realtek_shop_jobs_${todayStr()}.csv`; a.click();
 }
 
 initPinScreen();
