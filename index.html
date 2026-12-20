@@ -147,6 +147,7 @@
   .b-red { background: var(--red-bg); color: var(--red-txt); }
   .b-blue { background: var(--blue-bg); color: var(--blue-txt); }
   .row-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; margin-top: 6px; color: var(--text); }
+  .part-tag { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 11px; color: var(--navy-dark); margin-top: 7px; }
   .card-actions { display: flex; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
   .btn-wa { background: var(--wa); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
   .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; }
@@ -366,9 +367,9 @@ const INR = (n) => '\u20B9' + (Number(n) || 0).toLocaleString('en-IN', { maximum
 
 const DEFAULT_DATA = {
   shop: [
-    { id: 'RC-1001', date: todayStr(), name: 'Ramesh Rao', phone: '9848000000', device: 'Dell Inspiron 15', service: 'OS / SSD Upgrade', tech: 'Pavan', status: 'Ready', partsCost: 2800, totalBill: 4200, amountPaid: 2000, paymentMode: 'UPI', notes: '512GB NVMe installed' },
-    { id: 'RC-1002', date: todayStr(), name: 'Sneha Reddy', phone: '9949000000', device: 'Lenovo ThinkPad', service: '\u20B9249 Doorstep Health Check', tech: 'Tech 1', status: 'Delivered', partsCost: 0, totalBill: 249, amountPaid: 249, paymentMode: 'UPI', notes: '21-point checklist shared' },
-    { id: 'RC-1003', date: todayStr(), name: 'Kiran Kumar', phone: '9000100000', device: 'HP Pavilion Gaming', service: 'Chip-Level Repair', tech: 'Pavan', status: 'Waiting for Parts', partsCost: 1500, totalBill: 3800, amountPaid: 1000, paymentMode: 'Cash', notes: 'Charging IC ordered' }
+    { id: 'RC-1001', date: todayStr(), name: 'Ramesh Rao', phone: '9848000000', device: 'Dell Inspiron 15', service: 'OS / SSD Upgrade', tech: 'Pavan', status: 'Ready', partName: '512GB NVMe SSD', dealer: 'CTC Secunderabad - Sri Sai', warrantyMonths: 12, partsCost: 2800, totalBill: 4200, amountPaid: 2000, paymentMode: 'UPI', notes: '512GB NVMe installed' },
+    { id: 'RC-1002', date: todayStr(), name: 'Sneha Reddy', phone: '9949000000', device: 'Lenovo ThinkPad', service: '\u20B9249 Doorstep Health Check', tech: 'Tech 1', status: 'Delivered', partName: '', dealer: '', warrantyMonths: 0, partsCost: 0, totalBill: 249, amountPaid: 249, paymentMode: 'UPI', notes: '21-point checklist shared' },
+    { id: 'RC-1003', date: todayStr(), name: 'Kiran Kumar', phone: '9000100000', device: 'HP Pavilion Gaming', service: 'Chip-Level Repair', tech: 'Pavan', status: 'Waiting for Parts', partName: 'Charging IC', dealer: 'CTC Secunderabad', warrantyMonths: 3, partsCost: 1500, totalBill: 3800, amountPaid: 1000, paymentMode: 'Cash', notes: 'Charging IC ordered' }
   ],
   uc: [
     { id: 'UC-90412', date: todayStr(), slot: '11:30 AM', customer: 'Anil Sharma', phone: '9849000001', area: 'Miyapur Main Rd', service: 'Laptop Servicing / Thermal Paste', payout: 799, deduction: 150, travel: 80, parts: 120, status: 'Completed', rating: 5 },
@@ -573,6 +574,9 @@ function renderShop() {
   html += state.data.shop.map((r, i) => {
     const pending = Math.max(0, (Number(r.totalBill)||0) - (Number(r.amountPaid)||0));
     const profit = (Number(r.totalBill)||0) - (Number(r.partsCost)||0);
+    const wMonths = Number(r.warrantyMonths) || 0;
+    const wEnd = wMonths > 0 ? addMonths(r.date, wMonths) : '';
+    const hasPartInfo = r.partName || r.dealer || wMonths > 0;
     return `<div class="card">
       <div class="card-head">
         <div><div class="card-title">${r.id} &bull; ${r.name}</div><div class="card-sub">${r.date} &bull; ${r.device} &mdash; ${r.service}</div></div>
@@ -585,6 +589,11 @@ function renderShop() {
         <span>Profit: <strong>${INR(profit)}</strong></span>
         <span>Tech: ${r.tech}</span>
       </div>
+      ${hasPartInfo ? `<div class="part-tag">
+        ${r.partName ? `<span>&#9881;&#65039; Part: <strong>${r.partName}</strong></span>` : ''}
+        ${r.dealer ? `<span>&#127978; Dealer: <strong>${r.dealer}</strong></span>` : ''}
+        ${wMonths > 0 ? `<span>&#128737;&#65039; Warranty: <strong>${wMonths} mo${wMonths > 1 ? 's' : ''}</strong>${wEnd ? ' (Ends ' + wEnd + ')' : ''}</span>` : ''}
+      </div>` : ''}
       <div class="card-actions">
         ${r.status === 'Ready' ? `<a class="btn-wa" href="${buildWhatsAppUrl(r)}" target="_blank">&#128172; Notify Customer on WhatsApp</a>` : ''}
         <button class="btn-outline" onclick="openShopModal(${i})">Edit</button>
@@ -720,7 +729,7 @@ function closeModal() { document.getElementById('modalBackdrop').classList.remov
 function openQuickAdd() { openShopModal(); }
 
 function openShopModal(idx = null) {
-  const r = idx !== null ? state.data.shop[idx] : { id: 'RC-' + (1001 + state.data.shop.length), date: todayStr(), name: '', phone: '', device: '', service: 'Walk-in Repair', tech: 'Pavan', status: 'Received', partsCost: 0, totalBill: 0, amountPaid: 0, paymentMode: 'UPI', notes: '' };
+  const r = idx !== null ? state.data.shop[idx] : { id: 'RC-' + (1001 + state.data.shop.length), date: todayStr(), name: '', phone: '', device: '', service: 'Walk-in Repair', tech: 'Pavan', status: 'Received', partName: '', dealer: '', warrantyMonths: 0, partsCost: 0, totalBill: 0, amountPaid: 0, paymentMode: 'UPI', notes: '' };
   openModal(`<h3>${idx !== null ? 'Edit' : 'Add'} Shop Job</h3>
     <div class="form-grid">
       <div class="form-group"><label>Job ID</label><input id="s_id" value="${r.id}"></div>
@@ -731,12 +740,15 @@ function openShopModal(idx = null) {
       <div class="form-group full"><label>Service Type</label><select id="s_service">
         ${['\u20B9249 Doorstep Health Check','Walk-in Repair','Chip-Level Repair','OS / SSD Upgrade','Data Recovery','AMC / Bulk Service'].map(o => `<option ${r.service===o?'selected':''}>${o}</option>`).join('')}
       </select></div>
+      <div class="form-group"><label>Part Installed (e.g. Cooling Fan)</label><input id="s_part_name" value="${r.partName || ''}" placeholder="e.g. Laptop Cooling Fan"></div>
+      <div class="form-group"><label>Dealer Name</label><input id="s_dealer" value="${r.dealer || ''}" placeholder="e.g. CTC Secunderabad"></div>
+      <div class="form-group"><label>Warranty (Months)</label><input type="number" id="s_wty" value="${r.warrantyMonths || 0}" placeholder="e.g. 6"></div>
+      <div class="form-group"><label>Parts Cost (\u20B9)</label><input type="number" id="s_parts" value="${r.partsCost}"></div>
       <div class="form-group"><label>Technician</label><select id="s_tech">${['Pavan','Tech 1','Tech 2','Tech 3'].map(o => `<option ${r.tech===o?'selected':''}>${o}</option>`).join('')}</select></div>
       <div class="form-group"><label>Status</label><select id="s_status">${['Enquiry','Received','Diagnosing','Waiting for Parts','Ready','Delivered'].map(o => `<option ${r.status===o?'selected':''}>${o}</option>`).join('')}</select></div>
-      <div class="form-group"><label>Parts Cost (\u20B9)</label><input type="number" id="s_parts" value="${r.partsCost}"></div>
       <div class="form-group"><label>Total Bill (\u20B9)</label><input type="number" id="s_bill" value="${r.totalBill}"></div>
       <div class="form-group"><label>Amount Paid (\u20B9)</label><input type="number" id="s_paid" value="${r.amountPaid}"></div>
-      <div class="form-group"><label>Payment Mode</label><select id="s_mode">${['UPI','Cash','Card','Bank Transfer','Pending'].map(o => `<option ${r.paymentMode===o?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div class="form-group full"><label>Payment Mode</label><select id="s_mode">${['UPI','Cash','Card','Bank Transfer','Pending'].map(o => `<option ${r.paymentMode===o?'selected':''}>${o}</option>`).join('')}</select></div>
     </div>
     <div class="modal-footer">
       <button class="btn-outline" onclick="closeModal()">Cancel</button>
@@ -751,6 +763,9 @@ function saveShop(idx) {
     phone: document.getElementById('s_phone').value.trim(),
     device: document.getElementById('s_device').value.trim(),
     service: document.getElementById('s_service').value,
+    partName: document.getElementById('s_part_name').value.trim(),
+    dealer: document.getElementById('s_dealer').value.trim(),
+    warrantyMonths: Number(document.getElementById('s_wty').value) || 0,
     tech: document.getElementById('s_tech').value,
     status: document.getElementById('s_status').value,
     partsCost: Number(document.getElementById('s_parts').value) || 0,
@@ -911,8 +926,8 @@ function importJSON(event) {
   reader.readAsText(file);
 }
 function exportCSV() {
-  const rows = [['Job ID','Date','Customer','Phone','Device','Service','Status','Total Bill','Paid','Parts Cost']];
-  state.data.shop.forEach(r => rows.push([r.id, r.date, r.name, r.phone, r.device, r.service, r.status, r.totalBill, r.amountPaid, r.partsCost]));
+  const rows = [['Job ID','Date','Customer','Phone','Device','Service','Part Installed','Dealer','Warranty (Mos)','Status','Total Bill','Paid','Parts Cost']];
+  state.data.shop.forEach(r => rows.push([r.id, r.date, r.name, r.phone, r.device, r.service, r.partName || '', r.dealer || '', r.warrantyMonths || 0, r.status, r.totalBill, r.amountPaid, r.partsCost]));
   const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
